@@ -95,6 +95,10 @@ main{max-width:42rem;margin:0 auto;padding:1rem 1rem 4rem}
 .clickword{display:inline;min-height:0;padding:0 .1rem;text-align:left;border-radius:.25rem;
   text-decoration:underline dotted var(--dim);text-underline-offset:4px;font:inherit}
 .clickword:active{background:var(--surface-alt)}
+.tap-word{background:none;border:0;padding:0;text-align:left;color:inherit;cursor:pointer;font-family:inherit}
+.tap-word:active,.tap-sentence:active,.tap-inline:active{background:var(--surface-alt);border-radius:.35rem}
+.tap-sentence{display:block;width:100%;text-align:left;background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;line-height:inherit}
+.tap-inline{background:none;border:0;padding:0 .1rem;font:inherit;color:inherit;cursor:pointer;text-align:left}
 .rel{margin-top:.6rem;font-size:.9rem;line-height:1.7}
 .rel b{color:var(--dim)}
 .note{margin-top:.8rem;border-radius:.6rem;background:var(--surface-alt);padding:.6rem .8rem;
@@ -194,222 +198,222 @@ h2.sec{font-size:1.15rem;margin:1.4rem 0 .4rem}
    Meanings of near-synonyms carry a usage distinction so the
    see-Chinese-type-English test is always answerable. */
 var VOCAB = [
-["hello","interjection 招呼語","/həˈloʊ/","A1","你好（打招呼）","a word you say when you meet someone","Hello, my name is Amy.","你好，我叫 Amy。","Say hello to your teacher.","跟老師打招呼。"],
-["please","adverb 副詞","/pliːz/","A1","請（禮貌用語）","a polite word you add when you ask for something","Please sit down.","請坐。","Water, please.","請給我水。"],
-["thank","verb 動詞","/θæŋk/","A1","謝謝（thank you）","to tell someone you are grateful","Thank you for your help.","謝謝你的幫忙。","I want to thank my teacher.","我想感謝我的老師。"],
-["sorry","adjective 形容詞","/ˈsɑː.ri/","A1","抱歉的；對不起","feeling bad about something you did","I am sorry I am late.","對不起，我遲到了。","Sorry, I cannot come today.","抱歉，我今天不能來。"],
-["good","adjective 形容詞","/ɡʊd/","A1","好的（品質好）","of high quality; pleasant","This is a good book.","這是一本好書。","She is good at English.","她英文很好。"],
-["bad","adjective 形容詞","/bæd/","A1","不好的；壞的","of low quality; not pleasant","The weather is bad today.","今天天氣不好。","Smoking is bad for you.","抽菸對你不好。"],
-["big","adjective 形容詞","/bɪɡ/","A1","大的（日常最常用）","large in size","They live in a big house.","他們住在一棟大房子裡。","This is a big problem.","這是個大問題。"],
-["small","adjective 形容詞","/smɑːl/","A1","小的（尺寸小）","little in size","I have a small bag.","我有一個小包包。","The room is small but clean.","房間小但很乾淨。"],
-["new","adjective 形容詞","/nuː/","A1","新的（剛買的）","recently made or bought","I bought a new phone.","我買了一支新手機。","She is new here.","她是新來的。"],
-["old","adjective 形容詞","/oʊld/","A1","舊的；老的（年紀大）","having lived a long time; not new","My grandfather is old.","我爺爺年紀大了。","This is an old house.","這是一棟舊房子。"],
-["hot","adjective 形容詞","/hɑːt/","A1","熱的（溫度高）","having a high temperature","The soup is hot.","湯很熱。","It is hot in summer.","夏天很熱。"],
-["cold","adjective 形容詞","/koʊld/","A1","冷的（溫度低）","having a low temperature","The water is cold.","水很冷。","I feel cold today.","我今天覺得冷。"],
-["happy","adjective 形容詞","/ˈhæp.i/","A1","開心的；快樂的","feeling pleased and glad","She looks happy today.","她今天看起來很開心。","Happy birthday to you!","祝你生日快樂！"],
-["sad","adjective 形容詞","/sæd/","A1","難過的；傷心的","feeling unhappy","He is sad about the news.","他對這個消息感到難過。","Do not be sad.","不要難過。"],
-["easy","adjective 形容詞","/ˈiː.zi/","A1","容易的（做起來不難）","not difficult to do","This question is easy.","這題很容易。","English is easy to learn.","英文很容易學。"],
-["hard","adjective 形容詞","/hɑːrd/","A1","困難的；硬的（hard work）","difficult to do; not soft","This test is hard.","這個測驗很難。","The bed is hard.","床很硬。"],
-["fast","adjective 形容詞","/fæst/","A1","快的（速度快）","moving quickly","He is a fast runner.","他跑得很快。","The train is very fast.","火車很快。"],
-["slow","adjective 形容詞","/sloʊ/","A1","慢的（速度慢）","moving at a low speed","The bus is slow today.","今天公車很慢。","Please speak slowly.","請說慢一點。"],
-["early","adjective 形容詞","/ˈɝː.li/","A1","早的（時間早）","before the usual time","I get up early every day.","我每天早起。","We arrived early.","我們提早到了。"],
-["late","adjective 形容詞","/leɪt/","A1","晚的；遲到的","after the usual time","Sorry, I am late.","對不起，我遲到了。","It is late. Go to bed.","很晚了，去睡覺。"],
-["today","noun 名詞","/təˈdeɪ/","A1","今天（這一天）","this day","Today is Monday.","今天是星期一。","I am busy today.","我今天很忙。"],
-["tomorrow","noun 名詞","/təˈmɑːr.oʊ/","A1","明天（隔天）","the day after today","See you tomorrow.","明天見。","Tomorrow will be sunny.","明天會是晴天。"],
-["yesterday","noun 名詞","/ˈjes.tɚ.deɪ/","A1","昨天（前一天）","the day before today","I saw him yesterday.","我昨天看到他。","Yesterday was a holiday.","昨天是假日。"],
-["morning","noun 名詞","/ˈmɔːr.nɪŋ/","A1","早上（上午）","the early part of the day","Good morning, everyone.","大家早安。","I run in the morning.","我早上跑步。"],
-["night","noun 名詞","/naɪt/","A1","夜晚；晚上","the dark part of the day","Good night. Sleep well.","晚安，好好睡。","The city is quiet at night.","這座城市夜裡很安靜。"],
-["day","noun 名詞","/deɪ/","A1","白天；一天（every day）","a period of 24 hours","I work every day.","我每天工作。","Have a nice day!","祝你有美好的一天！"],
-["week","noun 名詞","/wiːk/","A1","星期；一週（七天）","a period of seven days","I work five days a week.","我一週工作五天。","See you next week.","下週見。"],
-["year","noun 名詞","/jɪr/","A1","年（十二個月）","a period of twelve months","Happy New Year!","新年快樂！","She is ten years old.","她十歲。"],
-["time","noun 名詞","/taɪm/","A1","時間（幾點、多久）","the thing measured in hours and minutes","What time is it?","現在幾點？","I have no time today.","我今天沒時間。"],
-["people","noun 名詞","/ˈpiː.pəl/","A1","人們（很多人）","men and women; human beings","Many people live here.","很多人住在這裡。","People are friendly here.","這裡的人很友善。"],
-["man","noun 名詞","/mæn/","A1","男人（成年男性）","an adult male person","That man is my father.","那個男人是我爸爸。","He is a kind man.","他是個好心的人。"],
-["woman","noun 名詞","/ˈwʊm.ən/","A1","女人（成年女性）","an adult female person","The woman in red is my mother.","穿紅色衣服的女人是我媽媽。","She is a strong woman.","她是個堅強的女人。"],
-["child","noun 名詞","/tʃaɪld/","A1","小孩；兒童（正式一點）","a young person","The child is playing outside.","小孩在外面玩。","Every child needs love.","每個孩子都需要愛。"],
-["friend","noun 名詞","/frend/","A1","朋友（一般說法）","a person you like and know well","She is my best friend.","她是我最好的朋友。","I meet my friends on Sunday.","我星期天跟朋友見面。"],
-["family","noun 名詞","/ˈfæm.əl.i/","A1","家人；家庭（指人）","parents and children together","I love my family.","我愛我的家人。","My family lives in Taichung.","我家人住在台中。"],
-["mother","noun 名詞","/ˈmʌð.ɚ/","A1","媽媽；母親（正式稱呼）","a female parent","My mother cooks well.","我媽媽很會煮菜。","Happy Mother's Day!","母親節快樂！"],
-["father","noun 名詞","/ˈfɑː.ðɚ/","A1","爸爸；父親（正式稱呼）","a male parent","My father works in an office.","我爸爸在辦公室工作。","He is a good father.","他是個好爸爸。"],
-["sister","noun 名詞","/ˈsɪs.tɚ/","A1","姊妹（姊姊或妹妹）","a girl or woman with the same parents","I have one sister.","我有一個姊姊。","My sister is a teacher.","我姊姊是老師。"],
-["brother","noun 名詞","/ˈbrʌð.ɚ/","A1","兄弟（哥哥或弟弟）","a boy or man with the same parents","My brother is taller than me.","我哥哥比我高。","He has two brothers.","他有兩個弟弟。"],
-["home","noun 名詞","/hoʊm/","A1","家（自己住的地方）","the place where you live","I go home at six.","我六點回家。","Welcome to my home.","歡迎來我家。"],
-["house","noun 名詞","/haʊs/","A1","房子（建築物本身）","a building for people to live in","They bought a new house.","他們買了新房子。","The house has three rooms.","這棟房子有三個房間。"],
-["room","noun 名詞","/ruːm/","A1","房間（住的房間）","a part of a house with walls","My room is small.","我的房間很小。","Please clean your room.","請打掃你的房間。"],
-["door","noun 名詞","/dɔːr/","A1","門（進出的門）","the thing you open to enter a room","Please close the door.","請關門。","Someone is at the door.","有人在門口。"],
-["key","noun 名詞","/kiː/","A1","鑰匙（開門用的）","a metal thing used to lock a door","I lost my key.","我弄丟鑰匙了。","This is the key to my room.","這是我房間的鑰匙。"],
-["money","noun 名詞","/ˈmʌn.i/","A1","錢（鈔票硬幣總稱）","coins and paper used to buy things","I need money for lunch.","我需要錢買午餐。","Money cannot buy happiness.","錢買不到快樂。"],
-["food","noun 名詞","/fuːd/","A1","食物（吃的東西總稱）","things that people eat","Taiwanese food is delicious.","台灣食物很好吃。","We need food and water.","我們需要食物和水。"],
-["water","noun 名詞","/ˈwɑː.t̬ɚ/","A1","水（喝的水）","the clear liquid we drink","Drink more water.","多喝水。","The water is cold.","水很冰。"],
-["coffee","noun 名詞","/ˈkɑː.fi/","A1","咖啡（飲料）","a hot brown drink","I drink coffee every morning.","我每天早上喝咖啡。","Would you like some coffee?","要來點咖啡嗎？"],
-["rice","noun 名詞","/raɪs/","A1","米；飯（煮好的飯）","small white grains cooked for eating","I eat rice every day.","我每天吃飯。","This rice is delicious.","這飯很好吃。"],
-["egg","noun 名詞","/eɡ/","A1","蛋（雞蛋）","an oval food from a bird","I eat an egg for breakfast.","我早餐吃一顆蛋。","The egg is fresh.","這顆蛋很新鮮。"],
-["milk","noun 名詞","/mɪlk/","A1","牛奶（喝的奶）","the white drink from cows","Children drink milk.","小孩喝牛奶。","I put milk in my coffee.","我在咖啡裡加牛奶。"],
-["fruit","noun 名詞","/fruːt/","A1","水果（蘋果香蕉類）","sweet food that grows on plants","Apples are my favorite fruit.","蘋果是我最喜歡的水果。","Eat more fruit.","多吃水果。"],
-["apple","noun 名詞","/ˈæp.əl/","A1","蘋果（紅色水果）","a round fruit, red or green","An apple a day is good for you.","一天一蘋果對身體好。","She eats an apple every day.","她每天吃一顆蘋果。"],
-["banana","noun 名詞","/bəˈnæn.ə/","A1","香蕉（黃色水果）","a long yellow fruit","Monkeys like bananas.","猴子喜歡香蕉。","I eat a banana after running.","我跑步後吃一根香蕉。"],
-["breakfast","noun 名詞","/ˈbrek.fəst/","A1","早餐（早上第一餐）","the first meal of the day","I eat breakfast at seven.","我七點吃早餐。","Breakfast is important.","早餐很重要。"],
-["lunch","noun 名詞","/lʌntʃ/","A1","午餐（中午那餐）","the meal in the middle of the day","Let's have lunch together.","我們一起吃午餐吧。","Lunch is at twelve.","午餐是十二點。"],
-["dinner","noun 名詞","/ˈdɪn.ɚ/","A1","晚餐（一天最主要的一餐）","the main meal in the evening","We eat dinner at home.","我們在家吃晚餐。","Dinner is ready.","晚餐好了。"],
-["eat","verb 動詞","/iːt/","A1","吃（吃東西）","to put food in your mouth","I eat lunch at noon.","我中午吃午餐。","Eat slowly.","慢慢吃。"],
-["drink","verb 動詞","/drɪŋk/","A1","喝（喝飲料）","to take liquid into your mouth","Drink some water.","喝點水。","He drinks tea every day.","他每天喝茶。"],
-["go","verb 動詞","/ɡoʊ/","A1","去（前往某處）","to move to another place","I go to school by bus.","我搭公車去學校。","Let's go home.","我們回家吧。"],
-["come","verb 動詞","/kʌm/","A1","來（到這裡）","to move toward the speaker","Come here, please.","請過來。","She comes to my house on Sunday.","她星期天來我家。"],
-["see","verb 動詞","/siː/","A1","看見（眼睛自然看到）","to notice with your eyes","I see a bird in the tree.","我看到樹上有一隻鳥。","See you later.","待會見。"],
-["look","verb 動詞","/lʊk/","A1","看向（look at the board）","to turn your eyes toward something","Look at the board.","看黑板。","She looks happy.","她看起來很開心。"],
-["watch","verb 動詞","/wɑːtʃ/","A1","觀看（watch TV）","to look at something for a time","We watch TV at night.","我們晚上看電視。","Watch your step.","小心腳下。"],
-["listen","verb 動詞","/ˈlɪs.ən/","A1","仔細聽（listen to music）","to pay attention to sounds","Listen to the teacher.","聽老師說。","I listen to music every day.","我每天聽音樂。"],
-["hear","verb 動詞","/hɪr/","A1","聽到；聽見（聲音傳進耳朵）","to notice sounds with your ears","I hear a dog outside.","我聽到外面有狗叫。","Can you hear me?","你聽得到我嗎？"],
-["speak","verb 動詞","/spiːk/","A1","說話；講語言（speak English）","to talk; to use a language","I speak a little English.","我會說一點英文。","Please speak slowly.","請說慢一點。"],
-["say","verb 動詞","/seɪ/","A1","說（說出內容：say something）","to express words","What did you say?","你說什麼？","Say it again, please.","請再說一次。"],
-["tell","verb 動詞","/tel/","A1","告訴某人（tell me）","to give information to someone","Tell me your name.","告訴我你的名字。","She told me a story.","她告訴我一個故事。"],
-["talk","verb 動詞","/tɑːk/","A1","交談；聊天（talk with a friend）","to speak with someone","We talk every day.","我們每天聊天。","Talk with your friend.","跟朋友聊聊。"],
-["ask","verb 動詞","/æsk/","A1","問；請求（ask a question）","to say a question","Ask me a question.","問我一個問題。","May I ask your name?","可以請問你的名字嗎？"],
-["answer","verb 動詞","/ˈæn.sɚ/","A1","回答（answer the question）","to reply to a question","Please answer the question.","請回答問題。","I know the answer.","我知道答案。"],
-["help","verb 動詞","/help/","A1","幫助；幫忙（help me）","to make something easier for someone","Can you help me?","你可以幫我嗎？","Thank you for your help.","謝謝你的幫忙。"],
-["work","verb 動詞","/wɝːk/","A1","工作；上班（go to work）","to do a job","I work at a restaurant.","我在餐廳工作。","She works hard every day.","她每天努力工作。"],
-["study","verb 動詞","/ˈstʌd.i/","A1","學習；唸書（study English）","to spend time learning","I study English every night.","我每晚學英文。","Study hard for the test.","努力準備考試。"],
-["learn","verb 動詞","/lɝːn/","A1","學會（學到新東西）","to get new knowledge or skill","I want to learn English.","我想學英文。","Children learn fast.","小孩學得很快。"],
-["read","verb 動詞","/riːd/","A1","讀；看書報（read a book）","to look at words and understand them","I read a book before bed.","我睡前看書。","Read this sentence aloud.","把這句話唸出來。"],
-["write","verb 動詞","/raɪt/","A1","寫（寫字、寫信）","to make words on paper","Write your name here.","在這裡寫你的名字。","She writes emails every day.","她每天寫電子郵件。"],
-["buy","verb 動詞","/baɪ/","A1","買（給錢拿東西）","to get something by paying money","I buy food at the market.","我在市場買食物。","He bought a new car.","他買了一台新車。"],
-["sell","verb 動詞","/sel/","A1","賣（給東西拿錢）","to give something for money","They sell fruit here.","他們在這裡賣水果。","The shop sells books.","這家店賣書。"],
-["pay","verb 動詞","/peɪ/","A1","付錢（pay for food）","to give money for something","I pay for lunch.","我付午餐錢。","Please pay at the counter.","請在櫃檯付錢。"],
-["open","verb 動詞","/ˈoʊ.pən/","A1","開；打開（open the door）","to move something so it is not closed","Open your book.","打開你的書。","The shop opens at nine.","店九點開門。"],
-["close","verb 動詞","/kloʊz/","A1","關；關上（close the door）","to shut something","Close the window, please.","請關窗戶。","The bank closes at five.","銀行五點關門。"],
-["start","verb 動詞","/stɑːrt/","A1","開始（日常最常用：start work）","to begin doing something","Work starts at nine.","工作九點開始。","Start with a small step.","從一小步開始。"],
-["begin","verb 動詞","/bɪˈɡɪn/","A2","開始（較正式：begin the meeting）","to start, in formal use","The meeting begins at ten.","會議十點開始。","Let's begin the lesson.","我們開始上課吧。"],
-["finish","verb 動詞","/ˈfɪn.ɪʃ/","A1","做完；結束（finish work）","to complete something","I finish work at six.","我六點下班。","Finish your homework first.","先做完功課。"],
-["wait","verb 動詞","/weɪt/","A1","等；等待（wait for me）","to stay until something happens","Wait for me here.","在這裡等我。","We wait for the bus.","我們等公車。"],
-["live","verb 動詞","/lɪv/","A1","住（live in Taipei）","to have your home in a place","I live in Taichung.","我住在台中。","Where do you live?","你住哪裡？"],
-["love","verb 動詞","/lʌv/","A1","愛；非常喜歡","to like someone or something very much","I love my family.","我愛我的家人。","She loves music.","她非常喜歡音樂。"],
-["like","verb 動詞","/laɪk/","A1","喜歡（一般喜歡）","to enjoy something","I like coffee.","我喜歡咖啡。","Do you like this song?","你喜歡這首歌嗎？"],
-["want","verb 動詞","/wɑːnt/","A1","想要（want water）","to wish to have something","I want some water.","我想要一些水。","What do you want?","你想要什麼？"],
-["need","verb 動詞","/niːd/","A1","需要（need help）","to must have something","I need your help.","我需要你的幫忙。","Plants need water.","植物需要水。"],
-["know","verb 動詞","/noʊ/","A1","知道；認識（know a person）","to have information in your mind","I know the answer.","我知道答案。","Do you know him?","你認識他嗎？"],
-["think","verb 動詞","/θɪŋk/","A1","想；認為（I think so）","to use your mind; to believe","I think it will rain.","我覺得會下雨。","Think before you speak.","說話前先想一想。"],
-["feel","verb 動詞","/fiːl/","A1","感覺；覺得（feel tired）","to experience an emotion or body state","I feel tired today.","我今天覺得累。","How do you feel?","你覺得怎麼樣？"],
-["make","verb 動詞","/meɪk/","A1","做；製作（make food）","to create or produce something","She makes good coffee.","她煮的咖啡很好喝。","Make a wish.","許個願。"],
-["take","verb 動詞","/teɪk/","A1","拿；帶走（take a bus）","to get hold of something; to use transport","Take this book.","拿這本書。","I take the bus to work.","我搭公車上班。"],
-["give","verb 動詞","/ɡɪv/","A1","給（give me water）","to hand something to someone","Give me your hand.","把手給我。","She gave me a gift.","她給我一份禮物。"],
-["get","verb 動詞","/ɡet/","A1","得到；拿到（get a gift）","to receive or obtain something","I got a gift yesterday.","我昨天收到禮物。","Get up early.","早起。"],
-["keep","verb 動詞","/kiːp/","A1","保持；留著（keep it）","to continue having something","Keep your room clean.","保持房間乾淨。","Keep going!","繼續加油！"],
-["show","verb 動詞","/ʃoʊ/","A1","給別人看（show me）","to let someone see something","Show me your photo.","給我看你的照片。","He showed us the way.","他指路給我們看。"],
-["play","verb 動詞","/pleɪ/","A1","玩；打球（play basketball）","to do fun activities or sports","Children play in the park.","小孩在公園玩。","I play basketball on Sunday.","我星期天打籃球。"],
-["run","verb 動詞","/rʌn/","A1","跑（跑步）","to move fast on your feet","I run every morning.","我每天早上跑步。","Run fast!","快跑！"],
-["bring","verb 動詞","/brɪŋ/","A1","帶來（bring your book）","to carry something to a place","Bring your book tomorrow.","明天帶你的書來。","She brought lunch for us.","她帶午餐給我們。"],
-["health","noun 名詞","/helθ/","A2","健康（名詞：身體狀況）","the condition of your body","Health is important.","健康很重要。","Take care of your health.","照顧好你的健康。"],
-["healthy","adjective 形容詞","/ˈhel.θi/","A1","健康的（身體好）","having good health","Eat healthy food.","吃健康的食物。","He is strong and healthy.","他強壯又健康。"],
-["tired","adjective 形容詞","/taɪrd/","A1","累的（想休息）","needing rest or sleep","I am tired after work.","下班後我很累。","Are you tired?","你累嗎？"],
-["sleep","verb 動詞","/sliːp/","A1","睡覺（睡著）","to rest with your eyes closed","I sleep eight hours a night.","我一晚睡八小時。","Sleep well.","好好睡。"],
-["walk","verb 動詞","/wɑːk/","A1","走路（步行）","to move on your feet","I walk to school.","我走路去學校。","Let's walk in the park.","我們去公園散步。"],
-["book","noun 名詞","/bʊk/","A1","書（看的書）","pages with words that you read","This book is interesting.","這本書很有趣。","I read a book every week.","我每週看一本書。"],
-["class","noun 名詞","/klæs/","A1","課；班級（上課的班）","a group of students learning together","English class starts at nine.","英文課九點開始。","There are twenty students in my class.","我們班有二十個學生。"],
-["teacher","noun 名詞","/ˈtiː.tʃɚ/","A1","老師（教書的人）","a person who teaches","My teacher is kind.","我的老師很親切。","She wants to be a teacher.","她想當老師。"],
-["student","noun 名詞","/ˈstuː.dənt/","A1","學生（學習的人）","a person who studies","I am a student.","我是學生。","The students are in class.","學生們在教室裡。"],
-["question","noun 名詞","/ˈkwes.tʃən/","A1","問題（問的問題）","something you ask","I have a question.","我有一個問題。","Answer the question, please.","請回答問題。"],
-["word","noun 名詞","/wɝːd/","A1","單字；字（一個字）","a unit of language","Learn fifty words a day.","一天學五十個單字。","What does this word mean?","這個字是什麼意思？"],
-["language","noun 名詞","/ˈlæŋ.ɡwɪdʒ/","A1","語言（英文中文類）","words people use to communicate","English is a useful language.","英文是很有用的語言。","How many languages do you speak?","你會說幾種語言？"],
-["English","noun 名詞","/ˈɪŋ.ɡlɪʃ/","A1","英文；英語（語言）","the language of the US and UK","I study English every day.","我每天學英文。","English is important for my job.","英文對我的工作很重要。"],
-["number","noun 名詞","/ˈnʌm.bɚ/","A1","數字；號碼","a figure like 1, 2, 3","What is your phone number?","你的電話號碼是幾號？","Seven is my lucky number.","七是我的幸運數字。"],
-["first","adjective 形容詞","/fɝːst/","A1","第一的（排最前面）","before all others","This is my first job.","這是我的第一份工作。","First, wash your hands.","首先，洗手。"],
-["street","noun 名詞","/striːt/","A1","街道（城市的路）","a road in a city","The shop is on this street.","店在這條街上。","Cross the street carefully.","小心過馬路。"],
-["bus","noun 名詞","/bʌs/","A1","公車（載很多人的車）","a large vehicle for many people","I take the bus to work.","我搭公車上班。","The bus is late.","公車誤點了。"],
-["train","noun 名詞","/treɪn/","A1","火車（鐵路列車）","a vehicle that runs on rails","The train arrives at ten.","火車十點到。","We went to Taipei by train.","我們搭火車去台北。"],
-["station","noun 名詞","/ˈsteɪ.ʃən/","A1","車站（等車的地方）","a place where buses or trains stop","The station is near my home.","車站在我家附近。","Meet me at the station.","在車站跟我碰面。"],
-["airport","noun 名詞","/ˈer.pɔːrt/","A1","機場（搭飛機的地方）","a place where planes take off and land","The airport is far from here.","機場離這裡很遠。","We arrived at the airport early.","我們提早到機場。"],
-["shop","noun 名詞","/ʃɑːp/","A1","商店（小店）","a small place that sells things","There is a shop near my house.","我家附近有一家商店。","The shop opens at nine.","商店九點開門。"],
-["store","noun 名詞","/stɔːr/","A1","店面；商店（較大的店）","a place that sells goods","I buy food at the store.","我在店裡買食物。","The store is closed on Monday.","這家店星期一休息。"],
-["market","noun 名詞","/ˈmɑːr.kɪt/","A1","市場（買菜的地方）","a place where people buy and sell food","Mom buys vegetables at the market.","媽媽在市場買菜。","The night market is famous.","夜市很有名。"],
-["restaurant","noun 名詞","/ˈres.tə.rɑːnt/","A1","餐廳（吃飯的店）","a place where you buy and eat meals","This restaurant is popular.","這家餐廳很受歡迎。","We had dinner at a restaurant.","我們在餐廳吃晚餐。"],
-["hotel","noun 名詞","/hoʊˈtel/","A1","飯店；旅館（住宿）","a place where travelers sleep","We stayed at a hotel.","我們住在一家飯店。","The hotel is near the station.","飯店在車站附近。"],
-["park","noun 名詞","/pɑːrk/","A1","公園（休閒綠地）","an open green area in a city","Children play in the park.","小孩在公園玩。","I run in the park every morning.","我每天早上在公園跑步。"],
-["bank","noun 名詞","/bæŋk/","A1","銀行（存錢的地方）","a place that keeps money safe","I put money in the bank.","我把錢存在銀行。","The bank is on the corner.","銀行在轉角。"],
-["hospital","noun 名詞","/ˈhɑː.spɪ.t̬əl/","A1","醫院（看病的地方）","a place where sick people get help","He works at a hospital.","他在醫院工作。","Go to the hospital if you feel sick.","不舒服就去醫院。"],
-["office","noun 名詞","/ˈɑː.fɪs/","A1","辦公室（工作的地方）","a room or building where people work","My office is downtown.","我的辦公室在市中心。","She is in the office now.","她現在在辦公室。"],
-["school","noun 名詞","/skuːl/","A1","學校（上課的地方）","a place where children learn","I go to school by bus.","我搭公車去學校。","School starts at eight.","學校八點上課。"],
-["phone","noun 名詞","/foʊn/","A1","手機；電話","a device for talking to people far away","My phone is new.","我的手機是新的。","Call me on my phone.","打我手機。"],
-["computer","noun 名詞","/kəmˈpjuː.t̬ɚ/","A1","電腦（桌機筆電）","an electronic machine for work and games","I work on a computer.","我用電腦工作。","The computer is slow today.","電腦今天很慢。"],
-["car","noun 名詞","/kɑːr/","A1","汽車（小客車）","a vehicle with four wheels","He drives a car to work.","他開車上班。","Our car is white.","我們的車是白色的。"],
-["sun","noun 名詞","/sʌn/","A1","太陽（天上的太陽）","the bright star that gives light","The sun is hot today.","今天太陽很大。","The sun rises in the east.","太陽從東邊升起。"],
-["rain","noun 名詞","/reɪn/","A1","雨（下雨的雨）","water falling from clouds","Rain is coming.","要下雨了。","I like the sound of rain.","我喜歡雨聲。"],
-["arrive","verb 動詞","/əˈraɪv/","A1","到達（arrive at school）","to reach a place","We arrive at school at eight.","我們八點到學校。","The train arrives soon.","火車快到了。"],
-["leave","verb 動詞","/liːv/","A1","離開（leave home）","to go away from a place","I leave home at seven.","我七點出門。","Don't leave your bag here.","不要把包包留在這裡。"],
-["return","verb 動詞","/rɪˈtɝːn/","A2","回來；歸還／退貨（return a book）","to come back; to give something back","Please return the book tomorrow.","請明天還書。","He returned home late.","他很晚才回家。"],
-["stay","verb 動詞","/steɪ/","A1","待著；暫住（stay home）","to remain in a place","Stay home and rest.","待在家休息。","We stayed at a hotel.","我們住飯店。"],
-["visit","verb 動詞","/ˈvɪz.ɪt/","A1","拜訪；參觀（visit a friend）","to go to see a person or place","I visit my parents on Sunday.","我星期天去看爸媽。","Many tourists visit Taiwan.","很多遊客來台灣玩。"],
-["travel","verb 動詞","/ˈtræv.əl/","A1","旅行（travel to Japan）","to go to places far away","I want to travel to Japan.","我想去日本旅行。","She travels for work.","她因工作出差。"],
-["call","verb 動詞","/kɑːl/","A1","打電話；叫（call me）","to phone someone","Call me tonight.","今晚打給我。","Please call a taxi.","請叫一台計程車。"],
-["send","verb 動詞","/send/","A1","寄；送出（send an email）","to make something go to someone","Send me an email.","寄電子郵件給我。","I sent the package yesterday.","我昨天寄了包裹。"],
-["receive","verb 動詞","/rɪˈsiːv/","A2","收到（receive an email）","to get something sent to you","I received your email.","我收到你的郵件了。","She received a gift.","她收到一份禮物。"],
-["remember","verb 動詞","/rɪˈmem.bɚ/","A1","記得（沒忘記）","to keep something in your mind","Remember to bring your book.","記得帶書。","I remember his name.","我記得他的名字。"],
-["forget","verb 動詞","/fɚˈɡet/","A1","忘記（想不起來）","to not remember something","Don't forget your keys.","不要忘記鑰匙。","I forgot her birthday.","我忘了她的生日。"],
-["understand","verb 動詞","/ˌʌn.dɚˈstænd/","A1","明白；懂（understand the question）","to know the meaning of something","I understand the question.","我懂這個問題。","Do you understand?","你懂嗎？"],
-["hope","verb 動詞","/hoʊp/","A1","希望（希望好事發生）","to wish for something good","I hope you feel better.","希望你好一點。","Hope to see you soon.","希望很快見到你。"],
-["try","verb 動詞","/traɪ/","A1","試；努力（try again）","to attempt to do something","Try again.","再試一次。","I try to exercise every day.","我努力每天運動。"],
-["use","verb 動詞","/juːz/","A1","使用（use a phone）","to do something with a tool","Use this pen.","用這支筆。","How do I use this app?","這個應用程式怎麼用？"],
-["find","verb 動詞","/faɪnd/","A1","找到；發現（find a job）","to discover something you look for","I can't find my key.","我找不到鑰匙。","She found a new job.","她找到新工作。"],
-["lose","verb 動詞","/luːz/","A1","遺失；輸（lose a game）","to not have something anymore; to not win","Don't lose your phone.","不要弄丟手機。","Our team lost the game.","我們隊輸了比賽。"],
-["win","verb 動詞","/wɪn/","A1","贏；獲勝（win a game）","to be first in a game or contest","We won the game.","我們贏了比賽。","I want to win.","我想贏。"],
-["change","verb 動詞","/tʃeɪndʒ/","A1","改變；換（change clothes）","to become different","People change over time.","人會隨時間改變。","Please change your clothes.","請換衣服。"],
-["stop","verb 動詞","/stɑːp/","A1","停下來；停止","to finish moving or doing","Stop here, please.","請在這裡停。","The rain stopped.","雨停了。"],
-["young","adjective 形容詞","/jʌŋ/","A1","年輕的（年紀小）","not old","She is young and strong.","她年輕又強壯。","Young people like music.","年輕人喜歡音樂。"],
-["beautiful","adjective 形容詞","/ˈbjuː.t̬ə.fəl/","A1","美麗的（很好看）","very pretty","Taiwan is a beautiful island.","台灣是美麗的島嶼。","What a beautiful day!","多美好的一天！"],
-["quiet","adjective 形容詞","/ˈkwaɪ.ət/","A1","安靜的（沒聲音）","making little noise","The library is quiet.","圖書館很安靜。","Please be quiet.","請安靜。"],
-["loud","adjective 形容詞","/laʊd/","A1","大聲的（聲音大）","making a lot of noise","The music is too loud.","音樂太大聲了。","He has a loud voice.","他聲音很大。"],
-["strong","adjective 形容詞","/strɑːŋ/","A1","強壯的（力氣大）","having a lot of power","He is strong and healthy.","他強壯又健康。","Strong coffee, please.","請給我濃咖啡。"],
-["weak","adjective 形容詞","/wiːk/","A1","虛弱的（沒力氣）","not strong","I feel weak today.","我今天覺得虛弱。","The signal is weak.","訊號很弱。"],
-["busy","adjective 形容詞","/ˈbɪz.i/","A1","忙碌的（沒空）","having a lot to do","I am busy today.","我今天很忙。","The shop is busy on weekends.","這家店週末很忙。"],
-["ready","adjective 形容詞","/ˈred.i/","A1","準備好的（可以開始）","prepared to do something","Are you ready?","你準備好了嗎？","Dinner is ready.","晚餐好了。"],
-["important","adjective 形容詞","/ɪmˈpɔːr.tənt/","A1","重要的（影響很大）","having great value or effect","Health is important.","健康很重要。","This is an important meeting.","這是重要的會議。"],
-["different","adjective 形容詞","/ˈdɪf.ɚ.ənt/","A1","不同的（different from）","not the same","We have different ideas.","我們想法不同。","This one is different.","這個不一樣。"],
-["same","adjective 形容詞","/seɪm/","A1","相同的（the same）","exactly like another","We wear the same shirt.","我們穿一樣的襯衫。","Same time tomorrow.","明天同一時間。"],
-["other","adjective 形容詞","/ˈʌð.ɚ/","A1","其他的（other people）","additional or different ones","Ask other people.","問其他人。","The other book is mine.","另一本書是我的。"],
-["another","adjective 形容詞","/əˈnʌð.ɚ/","A1","另一個（another cup）","one more; a different one","Can I have another cup?","可以再給我一杯嗎？","Try another way.","試試另一種方法。"],
-["many","adjective 形容詞","/ˈmen.i/","A1","很多（可數：many people）","a large number of","Many people came today.","今天來了很多人。","How many books do you have?","你有幾本書？"],
-["much","adjective 形容詞","/mʌtʃ/","A1","很多（不可數：much water）","a large amount of","I don't have much time.","我沒有太多時間。","How much is it?","多少錢？"],
-["some","adjective 形容詞","/sʌm/","A1","一些（肯定句：some water）","a small amount or number","I want some water.","我想要一些水。","Some people like tea.","有些人喜歡茶。"],
-["any","adjective 形容詞","/ˈen.i/","A1","任何；一些（疑問、否定句）","used in questions and negatives","Do you have any questions?","你有任何問題嗎？","I don't have any money.","我沒有錢。"],
-["always","adverb 副詞","/ˈɑːl.weɪz/","A1","總是（每次都）","every time","She always smiles.","她總是微笑。","I always get up early.","我總是早起。"],
-["usually","adverb 副詞","/ˈjuː.ʒu.ə.li/","A1","通常（大部分時候）","most of the time","I usually walk to work.","我通常走路上班。","It usually rains in June.","六月通常會下雨。"],
-["sometimes","adverb 副詞","/ˈsʌm.taɪmz/","A1","有時候（偶爾發生）","on some occasions","Sometimes I cook at home.","我有時候在家煮飯。","He is sometimes late.","他有時候遲到。"],
-["never","adverb 副詞","/ˈnev.ɚ/","A1","從不（一次都沒有）","not at any time","I never smoke.","我從不抽菸。","Never give up.","永不放棄。"],
-["often","adverb 副詞","/ˈɑːf.ən/","A1","常常（次數多）","many times","We often meet on weekends.","我們常在週末見面。","How often do you exercise?","你多久運動一次？"],
-["job","noun 名詞","/dʒɑːb/","A1","工作；職位（a new job）","the work a person does for money","She got a new job.","她找到新工作。","I like my job.","我喜歡我的工作。"],
-["boss","noun 名詞","/bɑːs/","A1","老闆；上司（口語）","the person in charge at work","My boss is kind.","我老闆人很好。","Ask your boss first.","先問你的老闆。"],
-["customer","noun 名詞","/ˈkʌs.tə.mɚ/","A2","顧客（買東西的人）","a person who buys things","The customer is always right.","顧客永遠是對的。","Many customers come at noon.","中午來很多顧客。"],
-["price","noun 名詞","/praɪs/","A1","價格（標價多少）","the amount of money something costs","The price is too high.","價格太高了。","What is the price of this bag?","這個包包多少錢？"],
-["cheap","adjective 形容詞","/tʃiːp/","A1","便宜的（價格低）","costing little money","This shirt is cheap.","這件襯衫很便宜。","Cheap food can be delicious.","便宜的食物也可以很好吃。"],
-["expensive","adjective 形容詞","/ɪkˈspen.sɪv/","A1","貴的（價格高）","costing a lot of money","That car is expensive.","那台車很貴。","This restaurant is too expensive.","這家餐廳太貴了。"],
-["order","noun 名詞","/ˈɔːr.dɚ/","A2","訂單；點餐（place an order）","a request to buy or be served something","Your order is ready.","你的餐點好了。","We received a big order.","我們收到一筆大訂單。"],
-["table","noun 名詞","/ˈteɪ.bəl/","A1","桌子（放東西的桌）","furniture with a flat top","Put the book on the table.","把書放在桌上。","A table for two, please.","請給我們兩人桌。"],
-["angry","adjective 形容詞","/ˈæŋ.ɡri/","A1","生氣的（發脾氣）","feeling mad","He is angry with me.","他對我生氣。","Don't be angry.","不要生氣。"],
-["afraid","adjective 形容詞","/əˈfreɪd/","A1","害怕的（afraid of dogs）","feeling fear","She is afraid of dogs.","她怕狗。","Don't be afraid.","不要害怕。"],
-["surprised","adjective 形容詞","/sɚˈpraɪzd/","A1","驚訝的（沒想到）","feeling wonder at something unexpected","I was surprised by the news.","我對這個消息很驚訝。","She looked surprised.","她看起來很驚訝。"],
-["careful","adjective 形容詞","/ˈker.fəl/","A1","小心的；仔細的","taking care to avoid mistakes","Be careful on the road.","在路上要小心。","He is a careful driver.","他開車很小心。"],
-["safe","adjective 形容詞","/seɪf/","A1","安全的（沒有危險）","not in danger","This area is safe.","這個地區很安全。","Drive safe.","小心開車。"],
-["build","verb 動詞","/bɪld/","A1","建造；蓋（build a house）","to make a building or structure","They build houses here.","他們在這裡蓋房子。","Exercise builds muscle.","運動能增肌。"],
-["break","verb 動詞","/breɪk/","A1","打破；弄壞","to damage something into pieces","Don't break the cup.","不要打破杯子。","Take a break.","休息一下。"],
-["teach","verb 動詞","/tiːtʃ/","A1","教（teach students）","to help someone learn","She teaches English.","她教英文。","Teach me how to cook.","教我怎麼煮菜。"],
-["practice","verb 動詞","/ˈpræk.tɪs/","A1","練習（practice speaking）","to do something again and again to improve","Practice speaking every day.","每天練習說英文。","Practice makes perfect.","熟能生巧。"],
-["exam","noun 名詞","/ɪɡˈzæm/","A1","考試（測驗）","a formal test","I have an exam tomorrow.","我明天有考試。","The TOEIC exam is in June.","多益考試在六月。"],
-["left","noun 名詞","/left/","A1","左邊（左手邊）","the side opposite right","Turn left here.","在這裡左轉。","The bank is on your left.","銀行在你的左邊。"],
-["right","noun 名詞","/raɪt/","A1","右邊；正確的","the side opposite left; correct","Turn right at the corner.","在轉角右轉。","You are right.","你說得對。"],
-["agree","verb 動詞","/əˈɡriː/","A1","同意（意見相同）","to have the same opinion","I agree with you.","我同意你。","We agreed on the plan.","我們同意這個計畫。"],
-["decide","verb 動詞","/dɪˈsaɪd/","A1","決定（想好要做）","to choose after thinking","Decide quickly.","快點決定。","She decided to study English.","她決定學英文。"],
-["explain","verb 動詞","/ɪkˈspleɪn/","A1","解釋；說明（講清楚）","to make something clear","Please explain this word.","請解釋這個字。","He explained the rule to us.","他向我們解釋規則。"],
-["choose","verb 動詞","/tʃuːz/","A1","選擇；挑選","to pick one from several","Choose a color you like.","選一個你喜歡的顏色。","You can choose either one.","你選哪一個都可以。"],
-["possible","adjective 形容詞","/ˈpɑː.sə.bəl/","A1","可能的（做得到）","able to happen or be done","Is it possible to finish today?","今天有可能做完嗎？","Anything is possible.","一切皆有可能。"],
-["necessary","adjective 形容詞","/ˈnes.ə.ser.i/","A2","必要的（必須的）","needed; must be done","Sleep is necessary for health.","睡眠對健康是必要的。","Is it necessary to book?","需要預訂嗎？"],
-["useful","adjective 形容詞","/ˈjuːs.fəl/","A1","有用的（幫得上忙）","helpful for a purpose","This app is useful.","這個應用程式很有用。","English is useful at work.","英文在工作上很有用。"],
-["popular","adjective 形容詞","/ˈpɑː.pjə.lɚ/","A1","受歡迎的（很多人喜歡）","liked by many people","This song is popular.","這首歌很受歡迎。","The restaurant is popular with students.","這家餐廳受學生歡迎。"],
-["famous","adjective 形容詞","/ˈfeɪ.məs/","A1","有名的（大家知道）","known by many people","He is a famous singer.","他是有名的歌手。","Taipei 101 is famous.","台北101很有名。"],
-["special","adjective 形容詞","/ˈspeʃ.əl/","A1","特別的（不一樣）","different from usual; important","Today is a special day.","今天是特別的日子。","We have a special price today.","我們今天有特價。"],
-["normal","adjective 形容詞","/ˈnɔːr.məl/","A1","正常的；平常的","usual; as expected","It is normal to feel nervous.","緊張是正常的。","Business is back to normal.","生意恢復正常了。"],
-["wonderful","adjective 形容詞","/ˈwʌn.dɚ.fəl/","A1","很棒的；精彩的","very good; delightful","We had a wonderful time.","我們玩得很開心。","What a wonderful idea!","多棒的想法！"],
-["terrible","adjective 形容詞","/ˈter.ə.bəl/","A1","糟透的；可怕的","very bad","The weather is terrible.","天氣糟透了。","I feel terrible today.","我今天很不舒服。"],
-["excellent","adjective 形容詞","/ˈek.səl.ənt/","A1","優秀的；極好的","extremely good","Your English is excellent.","你的英文很優秀。","Excellent work!","做得非常好！"],
-["perfect","adjective 形容詞","/ˈpɝː.fɪkt/","A1","完美的（沒缺點）","without any mistakes","Practice makes perfect.","熟能生巧。","This is the perfect gift.","這是完美的禮物。"]
+["hello", "interjection 招呼語", "/həˈloʊ/", "A1", "你好（打招呼）", "a word you say when you meet someone", "Hello, my name is Amy.", "你好，我叫 Amy。", "Hello! How are you?", "你好！你好嗎？"],
+["please", "adverb 副詞", "/pliːz/", "A1", "請（禮貌用語）", "a polite word you add when you ask for something", "Please sit down.", "請坐。", "Water, please.", "請給我水。"],
+["thank", "verb 動詞", "/θæŋk/", "A1", "感謝；謝謝", "to tell someone you are grateful", "Thank you for your help.", "謝謝你的幫忙。", "I want to thank my teacher.", "我想感謝我的老師。"],
+["sorry", "adjective 形容詞", "/ˈsɑː.ri/", "A1", "抱歉的；對不起", "feeling bad about something you did", "I am sorry I am late.", "對不起，我遲到了。", "Sorry, I cannot come today.", "抱歉，我今天不能來。"],
+["good", "adjective 形容詞", "/ɡʊd/", "A1", "好的；擅長的", "of high quality; able to do something well", "This is a good book.", "這是一本好書。", "She is good at English.", "她英文很好。"],
+["bad", "adjective 形容詞", "/bæd/", "A1", "不好的；壞的", "of low quality; not pleasant", "The weather is bad today.", "今天天氣不好。", "Smoking is bad for you.", "抽菸對你不好。"],
+["big", "adjective 形容詞", "/bɪɡ/", "A1", "大的（日常最常用）", "large in size", "They live in a big house.", "他們住在一棟大房子裡。", "This is a big problem.", "這是個大問題。"],
+["small", "adjective 形容詞", "/smɑːl/", "A1", "小的（尺寸小）", "little in size", "I have a small bag.", "我有一個小包包。", "The room is small but clean.", "房間小但很乾淨。"],
+["new", "adjective 形容詞", "/nuː/", "A1", "新的；新來的", "recently made or bought, or recently arrived", "I bought a new phone.", "我買了一支新手機。", "She is new here.", "她是新來的。"],
+["old", "adjective 形容詞", "/oʊld/", "A1", "舊的；老的（年紀大）", "having lived a long time; not new", "My grandfather is old.", "我爺爺年紀大了。", "This is an old house.", "這是一棟舊房子。"],
+["hot", "adjective 形容詞", "/hɑːt/", "A1", "熱的（溫度高）", "having a high temperature", "The soup is hot.", "湯很熱。", "It is hot in summer.", "夏天很熱。"],
+["cold", "adjective 形容詞", "/koʊld/", "A1", "冷的（溫度低）", "having a low temperature", "The water is cold.", "水很冷。", "I feel cold today.", "我今天覺得冷。"],
+["happy", "adjective 形容詞", "/ˈhæp.i/", "A1", "開心的；快樂的", "feeling pleased and glad", "She looks happy today.", "她今天看起來很開心。", "Happy birthday to you!", "祝你生日快樂！"],
+["sad", "adjective 形容詞", "/sæd/", "A1", "難過的；傷心的", "feeling unhappy", "He is sad about the news.", "他對這個消息感到難過。", "Do not be sad.", "不要難過。"],
+["easy", "adjective 形容詞", "/ˈiː.zi/", "A1", "容易的（做起來不難）", "not difficult to do", "This question is easy.", "這題很容易。", "English is easy to learn.", "英文很容易學。"],
+["hard", "adjective 形容詞", "/hɑːrd/", "A1", "困難的；硬的", "difficult to do; not soft", "This test is hard.", "這個測驗很難。", "The bed is hard.", "床很硬。"],
+["fast", "adjective 形容詞", "/fæst/", "A1", "快的（速度快）", "moving quickly", "He is a fast runner.", "他跑得很快。", "The train is very fast.", "火車很快。"],
+["slow", "adjective 形容詞", "/sloʊ/", "A1", "慢的（速度慢）", "moving at a low speed", "The bus is slow today.", "今天公車很慢。", "He is a slow runner.", "他跑得很慢。"],
+["early", "adjective / adverb 形容詞／副詞", "/ˈɝː.li/", "A1", "早的；提早地", "before the usual time", "I get up early every day.", "我每天早起。", "We arrived early.", "我們提早到了。"],
+["late", "adjective / adverb 形容詞／副詞", "/leɪt/", "A1", "晚的；遲到的；晚地", "after the usual time", "Sorry, I am late.", "對不起，我遲到了。", "It is late. Go to bed.", "很晚了，去睡覺。"],
+["today", "noun / adverb 名詞／副詞", "/təˈdeɪ/", "A1", "今天（這一天）", "this day", "Today is Monday.", "今天是星期一。", "I am busy today.", "我今天很忙。"],
+["tomorrow", "noun / adverb 名詞／副詞", "/təˈmɑːr.oʊ/", "A1", "明天（隔天）", "the day after today", "See you tomorrow.", "明天見。", "Tomorrow will be sunny.", "明天會是晴天。"],
+["yesterday", "noun / adverb 名詞／副詞", "/ˈjes.tɚ.deɪ/", "A1", "昨天（前一天）", "the day before today", "I saw him yesterday.", "我昨天看到他。", "Yesterday was a holiday.", "昨天是假日。"],
+["morning", "noun 名詞", "/ˈmɔːr.nɪŋ/", "A1", "早上（上午）", "the early part of the day", "Good morning, everyone.", "大家早安。", "I run in the morning.", "我早上跑步。"],
+["night", "noun 名詞", "/naɪt/", "A1", "夜晚；晚上", "the dark part of the day", "Good night. Sleep well.", "晚安，好好睡。", "The city is quiet at night.", "這座城市夜裡很安靜。"],
+["day", "noun 名詞", "/deɪ/", "A1", "一天", "a period of 24 hours", "I work every day.", "我每天工作。", "Have a nice day!", "祝你有美好的一天！"],
+["week", "noun 名詞", "/wiːk/", "A1", "星期；一週（七天）", "a period of seven days", "I work five days a week.", "我一週工作五天。", "See you next week.", "下週見。"],
+["year", "noun 名詞", "/jɪr/", "A1", "年（十二個月）", "a period of twelve months", "Happy New Year!", "新年快樂！", "She is ten years old.", "她十歲。"],
+["time", "noun 名詞", "/taɪm/", "A1", "時間（幾點、多久）", "the thing measured in hours and minutes", "What time is it?", "現在幾點？", "I have no time today.", "我今天沒時間。"],
+["people", "noun 名詞", "/ˈpiː.pəl/", "A1", "人們（很多人）", "men and women; human beings", "Many people live here.", "很多人住在這裡。", "People are friendly here.", "這裡的人很友善。"],
+["man", "noun 名詞", "/mæn/", "A1", "男人（成年男性）", "an adult male person", "That man is my father.", "那個男人是我爸爸。", "He is a kind man.", "他是個好心的人。"],
+["woman", "noun 名詞", "/ˈwʊm.ən/", "A1", "女人（成年女性）", "an adult female person", "The woman in red is my mother.", "穿紅色衣服的女人是我媽媽。", "She is a strong woman.", "她是個堅強的女人。"],
+["child", "noun 名詞", "/tʃaɪld/", "A1", "小孩；兒童", "a young person", "The child is playing outside.", "小孩在外面玩。", "Every child needs love.", "每個孩子都需要愛。"],
+["friend", "noun 名詞", "/frend/", "A1", "朋友（一般說法）", "a person you like and know well", "She is my best friend.", "她是我最好的朋友。", "I meet my friends on Sunday.", "我星期天跟朋友見面。"],
+["family", "noun 名詞", "/ˈfæm.əl.i/", "A1", "家人；家庭（指人）", "parents and children together", "I love my family.", "我愛我的家人。", "My family lives in Taichung.", "我家人住在台中。"],
+["mother", "noun 名詞", "/ˈmʌð.ɚ/", "A1", "媽媽；母親（正式稱呼）", "a female parent", "My mother cooks well.", "我媽媽很會煮菜。", "Happy Mother's Day!", "母親節快樂！"],
+["father", "noun 名詞", "/ˈfɑː.ðɚ/", "A1", "爸爸；父親（正式稱呼）", "a male parent", "My father works in an office.", "我爸爸在辦公室工作。", "He is a good father.", "他是個好爸爸。"],
+["sister", "noun 名詞", "/ˈsɪs.tɚ/", "A1", "姊妹（姊姊或妹妹）", "a girl or woman with the same parents", "I have an older sister.", "我有一個姊姊。", "My older sister is a teacher.", "我姊姊是老師。"],
+["brother", "noun 名詞", "/ˈbrʌð.ɚ/", "A1", "兄弟（哥哥或弟弟）", "a boy or man with the same parents", "My older brother is taller than me.", "我哥哥比我高。", "He has two younger brothers.", "他有兩個弟弟。"],
+["home", "noun 名詞", "/hoʊm/", "A1", "家（自己住的地方）", "the place where you live", "My home is near the school.", "我家離學校很近。", "Welcome to my home.", "歡迎來我家。"],
+["house", "noun 名詞", "/haʊs/", "A1", "房子（建築物本身）", "a building for people to live in", "They bought a new house.", "他們買了新房子。", "The house has three rooms.", "這棟房子有三個房間。"],
+["room", "noun 名詞", "/ruːm/", "A1", "房間（住的房間）", "a part of a house with walls", "My room is small.", "我的房間很小。", "Please clean your room.", "請打掃你的房間。"],
+["door", "noun 名詞", "/dɔːr/", "A1", "門（進出的門）", "the thing you open to enter a room", "Please close the door.", "請關門。", "Someone is at the door.", "有人在門口。"],
+["key", "noun 名詞", "/kiː/", "A1", "鑰匙（開門用的）", "a metal object used to lock or unlock a door", "I lost my key.", "我弄丟鑰匙了。", "This is the key to my room.", "這是我房間的鑰匙。"],
+["money", "noun 名詞", "/ˈmʌn.i/", "A1", "錢（鈔票硬幣總稱）", "coins and paper used to buy things", "I need money for lunch.", "我需要錢買午餐。", "Money cannot buy happiness.", "錢買不到快樂。"],
+["food", "noun 名詞", "/fuːd/", "A1", "食物（吃的東西總稱）", "things that people eat", "Taiwanese food is delicious.", "台灣食物很好吃。", "We need food and water.", "我們需要食物和水。"],
+["water", "noun 名詞", "/ˈwɑː.t̬ɚ/", "A1", "水（喝的水）", "the clear liquid we drink", "Drink more water.", "多喝水。", "The water is cold.", "水很冰。"],
+["coffee", "noun 名詞", "/ˈkɑː.fi/", "A1", "咖啡（飲料）", "a hot brown drink", "I drink coffee every morning.", "我每天早上喝咖啡。", "Would you like some coffee?", "要來點咖啡嗎？"],
+["rice", "noun 名詞", "/raɪs/", "A1", "米；飯（煮好的飯）", "small white grains cooked for eating", "I eat rice every day.", "我每天吃飯。", "This rice is delicious.", "這飯很好吃。"],
+["egg", "noun 名詞", "/eɡ/", "A1", "蛋（雞蛋）", "an oval food from a bird", "I eat an egg for breakfast.", "我早餐吃一顆蛋。", "The egg is fresh.", "這顆蛋很新鮮。"],
+["milk", "noun 名詞", "/mɪlk/", "A1", "牛奶（喝的奶）", "the white drink from cows", "Children drink milk.", "小孩喝牛奶。", "I put milk in my coffee.", "我在咖啡裡加牛奶。"],
+["fruit", "noun 名詞", "/fruːt/", "A1", "水果（蘋果香蕉類）", "sweet food that grows on plants", "Apples are my favorite fruit.", "蘋果是我最喜歡的水果。", "Eat more fruit.", "多吃水果。"],
+["apple", "noun 名詞", "/ˈæp.əl/", "A1", "蘋果（圓形水果，常為紅色或綠色）", "a round fruit, red or green", "An apple a day is good for you.", "一天一蘋果對身體好。", "She eats an apple every day.", "她每天吃一顆蘋果。"],
+["banana", "noun 名詞", "/bəˈnæn.ə/", "A1", "香蕉（黃色水果）", "a long yellow fruit", "Monkeys like bananas.", "猴子喜歡香蕉。", "I eat a banana after running.", "我跑步後吃一根香蕉。"],
+["breakfast", "noun 名詞", "/ˈbrek.fəst/", "A1", "早餐（早上第一餐）", "the first meal of the day", "I eat breakfast at seven.", "我七點吃早餐。", "Breakfast is important.", "早餐很重要。"],
+["lunch", "noun 名詞", "/lʌntʃ/", "A1", "午餐（中午那餐）", "the meal in the middle of the day", "Let's have lunch together.", "我們一起吃午餐吧。", "Lunch is at twelve.", "午餐是十二點。"],
+["dinner", "noun 名詞", "/ˈdɪn.ɚ/", "A1", "晚餐（一天最主要的一餐）", "the main meal in the evening", "We eat dinner at home.", "我們在家吃晚餐。", "Dinner is ready.", "晚餐好了。"],
+["eat", "verb 動詞", "/iːt/", "A1", "吃（吃東西）", "to put food in your mouth", "I eat lunch at noon.", "我中午吃午餐。", "Eat slowly.", "慢慢吃。"],
+["drink", "verb 動詞", "/drɪŋk/", "A1", "喝（喝飲料）", "to take liquid into your mouth", "Drink some water.", "喝點水。", "He drinks tea every day.", "他每天喝茶。"],
+["go", "verb 動詞", "/ɡoʊ/", "A1", "去（前往某處）", "to move to another place", "I go to school by bus.", "我搭公車去學校。", "Let's go home.", "我們回家吧。"],
+["come", "verb 動詞", "/kʌm/", "A1", "來（到這裡）", "to move toward the speaker", "Come here, please.", "請過來。", "She comes to my house on Sunday.", "她星期天來我家。"],
+["see", "verb 動詞", "/siː/", "A1", "看見（眼睛自然看到）", "to notice with your eyes", "I see a bird in the tree.", "我看到樹上有一隻鳥。", "See you later.", "待會見。"],
+["look", "verb 動詞", "/lʊk/", "A1", "看向；注視（主動把眼睛轉向某物）", "to turn your eyes toward something", "Look at the board.", "看黑板。", "Look at me, please.", "請看著我。"],
+["watch", "verb 動詞", "/wɑːtʃ/", "A1", "觀看（持續看電視、電影等）", "to look at something for a time", "We watch TV at night.", "我們晚上看電視。", "I watch a movie on Sunday.", "我星期天看電影。"],
+["listen", "verb 動詞", "/ˈlɪs.ən/", "A1", "仔細聽；聆聽（專心聽聲音）", "to pay attention to sounds", "Listen to the teacher.", "聽老師說。", "I listen to music every day.", "我每天聽音樂。"],
+["hear", "verb 動詞", "/hɪr/", "A1", "聽到；聽見（聲音傳進耳朵）", "to notice sounds with your ears", "I hear a dog barking outside.", "我聽到外面有狗叫。", "Can you hear me?", "你聽得到我嗎？"],
+["speak", "verb 動詞", "/spiːk/", "A1", "說話；講語言（強調說話本身或會說某種語言）", "to talk; to use a language", "I speak a little English.", "我會說一點英文。", "Please speak slowly.", "請說慢一點。"],
+["say", "verb 動詞", "/seɪ/", "A1", "說；說出（強調說出的內容）", "to speak words", "What did you say?", "你說什麼？", "Say it again, please.", "請再說一次。"],
+["tell", "verb 動詞", "/tel/", "A1", "告訴（把事情告訴某人）", "to give information to someone", "Tell me your name.", "告訴我你的名字。", "She told me a story.", "她告訴我一個故事。"],
+["talk", "verb 動詞", "/tɑːk/", "A1", "交談；聊天（與人互相說話）", "to speak with someone", "We talk every day.", "我們每天聊天。", "Talk with your friend.", "跟朋友聊聊。"],
+["ask", "verb 動詞", "/æsk/", "A1", "問；請求（提出問題或提出請求）", "to try to get an answer or request something", "Ask me a question.", "問我一個問題。", "May I ask your name?", "可以請問你的名字嗎？"],
+["answer", "verb 動詞", "/ˈæn.sɚ/", "A1", "回答（回答問題等）", "to reply to a question", "Please answer the question.", "請回答問題。", "She answered my question.", "她回答了我的問題。"],
+["help", "verb 動詞", "/help/", "A1", "幫助；幫忙", "to make something easier for someone", "Can you help me?", "你可以幫我嗎？", "She helps her mother every day.", "她每天幫媽媽的忙。"],
+["work", "verb 動詞", "/wɝːk/", "A1", "工作；上班", "to do a job", "I work at a restaurant.", "我在餐廳工作。", "She works hard every day.", "她每天努力工作。"],
+["study", "verb 動詞", "/ˈstʌd.i/", "A1", "學習；唸書", "to spend time learning", "I study English every night.", "我每晚學英文。", "Study hard for the test.", "努力唸書，準備考試。"],
+["learn", "verb 動詞", "/lɝːn/", "A1", "學；學會（學到新東西）", "to get new knowledge or skill", "I want to learn English.", "我想學英文。", "Children learn fast.", "小孩學得很快。"],
+["read", "verb 動詞", "/riːd/", "A1", "讀；看（書報）", "to look at words and understand them", "I read a book before bed.", "我睡前看書。", "Read this sentence aloud.", "把這句話唸出來。"],
+["write", "verb 動詞", "/raɪt/", "A1", "寫（寫字、寫信）", "to make words on paper", "Write your name here.", "在這裡寫你的名字。", "She writes emails every day.", "她每天寫電子郵件。"],
+["buy", "verb 動詞", "/baɪ/", "A1", "買（給錢拿東西）", "to get something by paying money", "I buy food at the market.", "我在市場買食物。", "He bought a new car.", "他買了一台新車。"],
+["sell", "verb 動詞", "/sel/", "A1", "賣（給東西拿錢）", "to give something for money", "They sell fruit here.", "他們在這裡賣水果。", "The shop sells books.", "這家店賣書。"],
+["pay", "verb 動詞", "/peɪ/", "A1", "付錢", "to give money for something", "I pay for lunch.", "我付午餐錢。", "Please pay at the counter.", "請在櫃檯付錢。"],
+["open", "verb 動詞", "/ˈoʊ.pən/", "A1", "開；打開", "to move something so it is not closed", "Open your book.", "打開你的書。", "The shop opens at nine.", "店九點開門。"],
+["close", "verb 動詞", "/kloʊz/", "A1", "關；關上", "to shut something", "Close the window, please.", "請關窗戶。", "The bank closes at five.", "銀行五點關門。"],
+["start", "verb 動詞", "/stɑːrt/", "A1", "開始（日常最常用）", "to begin doing something", "Work starts at nine.", "工作九點開始。", "Start with a small step.", "從一小步開始。"],
+["begin", "verb 動詞", "/bɪˈɡɪn/", "A1", "開始（較正式）", "to start, in formal use", "The meeting begins at ten.", "會議十點開始。", "Let's begin the lesson.", "我們開始上課吧。"],
+["finish", "verb 動詞", "/ˈfɪn.ɪʃ/", "A1", "做完；結束", "to complete something", "I finish work at six.", "我六點下班。", "Finish your homework first.", "先做完功課。"],
+["wait", "verb 動詞", "/weɪt/", "A1", "等；等待", "to stay until something happens", "Wait for me here.", "在這裡等我。", "We wait for the bus.", "我們等公車。"],
+["live", "verb 動詞", "/lɪv/", "A1", "住；居住", "to have your home in a place", "I live in Taichung.", "我住在台中。", "Where do you live?", "你住哪裡？"],
+["love", "verb 動詞", "/lʌv/", "A1", "愛；非常喜歡", "to like someone or something very much", "I love my family.", "我愛我的家人。", "She loves music.", "她非常喜歡音樂。"],
+["like", "verb 動詞", "/laɪk/", "A1", "喜歡（一般喜歡）", "to enjoy something", "I like coffee.", "我喜歡咖啡。", "Do you like this song?", "你喜歡這首歌嗎？"],
+["want", "verb 動詞", "/wɑːnt/", "A1", "想要", "to wish to have something", "I want some water.", "我想要一些水。", "What do you want?", "你想要什麼？"],
+["need", "verb 動詞", "/niːd/", "A1", "需要", "to must have something", "I need your help.", "我需要你的幫忙。", "Plants need water.", "植物需要水。"],
+["know", "verb 動詞", "/noʊ/", "A1", "知道；認識", "to have information in your mind; to be familiar with someone", "I know the answer.", "我知道答案。", "Do you know him?", "你認識他嗎？"],
+["think", "verb 動詞", "/θɪŋk/", "A1", "想；認為", "to use your mind; to believe", "I think it will rain.", "我覺得會下雨。", "Think before you speak.", "說話前先想一想。"],
+["feel", "verb 動詞", "/fiːl/", "A1", "感覺；覺得", "to experience an emotion or body state", "I feel tired today.", "我今天覺得累。", "How do you feel?", "你覺得怎麼樣？"],
+["make", "verb 動詞", "/meɪk/", "A1", "做；製作", "to create or produce something", "She makes good coffee.", "她做的咖啡很好喝。", "I make dinner at home.", "我在家做晚餐。"],
+["take", "verb 動詞", "/teɪk/", "A1", "拿；帶走；搭（車）", "to get hold of something; to use transport", "Take this book.", "拿這本書。", "I take the bus to work.", "我搭公車上班。"],
+["give", "verb 動詞", "/ɡɪv/", "A1", "給", "to hand something to someone", "Give me your hand.", "把手給我。", "She gave me a gift.", "她給我一份禮物。"],
+["get", "verb 動詞", "/ɡet/", "A1", "得到；拿到；收到", "to receive or obtain something", "I got a gift yesterday.", "我昨天收到禮物。", "Did you get my email?", "你收到我的電子郵件了嗎？"],
+["keep", "verb 動詞", "/kiːp/", "A1", "保持；留著", "to continue having something", "Keep your room clean.", "保持房間乾淨。", "You can keep this pen.", "這支筆你可以留著。"],
+["show", "verb 動詞", "/ʃoʊ/", "A1", "給別人看；指引", "to let someone see something", "Show me your photo.", "給我看你的照片。", "He showed us the way.", "他指路給我們看。"],
+["play", "verb 動詞", "/pleɪ/", "A1", "玩；打（球）", "to do fun activities or sports", "Children play in the park.", "小孩在公園玩。", "I play basketball on Sunday.", "我星期天打籃球。"],
+["run", "verb 動詞", "/rʌn/", "A1", "跑（跑步）", "to move fast on your feet", "I run every morning.", "我每天早上跑步。", "Run fast!", "快跑！"],
+["bring", "verb 動詞", "/brɪŋ/", "A1", "帶來", "to carry something to a place", "Bring your book tomorrow.", "明天帶你的書來。", "She brought lunch for us.", "她帶午餐給我們。"],
+["health", "noun 名詞", "/helθ/", "A2", "健康（名詞：身體狀況）", "the condition of your body", "Health is important.", "健康很重要。", "Take care of your health.", "照顧好你的健康。"],
+["healthy", "adjective 形容詞", "/ˈhel.θi/", "A1", "健康的（身體好）", "having good health", "Eat healthy food.", "吃健康的食物。", "He is strong and healthy.", "他強壯又健康。"],
+["tired", "adjective 形容詞", "/taɪrd/", "A1", "累的（想休息）", "needing rest or sleep", "I am tired after work.", "下班後我很累。", "Are you tired?", "你累嗎？"],
+["sleep", "verb 動詞", "/sliːp/", "A1", "睡覺（睡著）", "to rest with your eyes closed", "I sleep eight hours a night.", "我一晚睡八小時。", "Sleep well.", "好好睡。"],
+["walk", "verb 動詞", "/wɑːk/", "A1", "走路（步行）", "to move on your feet", "I walk to school.", "我走路去學校。", "Let's walk in the park.", "我們去公園散步。"],
+["book", "noun 名詞", "/bʊk/", "A1", "書（看的書）", "pages with words that you read", "This book is interesting.", "這本書很有趣。", "I read a book every week.", "我每週看一本書。"],
+["class", "noun 名詞", "/klæs/", "A1", "課；班級（上課的班）", "a lesson, or a group of students learning together", "English class starts at nine.", "英文課九點開始。", "There are twenty students in my class.", "我們班有二十個學生。"],
+["teacher", "noun 名詞", "/ˈtiː.tʃɚ/", "A1", "老師（教書的人）", "a person who teaches", "My teacher is kind.", "我的老師很親切。", "She wants to be a teacher.", "她想當老師。"],
+["student", "noun 名詞", "/ˈstuː.dənt/", "A1", "學生（學習的人）", "a person who studies", "I am a student.", "我是學生。", "The students are in class.", "學生們在上課。"],
+["question", "noun 名詞", "/ˈkwes.tʃən/", "A1", "問題（問的問題）", "something you ask", "I have a question.", "我有一個問題。", "Answer the question, please.", "請回答問題。"],
+["word", "noun 名詞", "/wɝːd/", "A1", "單字；字（一個字）", "a unit of language", "Learn fifty words a day.", "一天學五十個單字。", "What does this word mean?", "這個字是什麼意思？"],
+["language", "noun 名詞", "/ˈlæŋ.ɡwɪdʒ/", "A1", "語言（英文中文類）", "words people use to communicate", "English is a useful language.", "英文是很有用的語言。", "How many languages do you speak?", "你會說幾種語言？"],
+["English", "noun 名詞", "/ˈɪŋ.ɡlɪʃ/", "A1", "英文；英語（語言）", "the language of the US and UK", "I study English every day.", "我每天學英文。", "English is important for my job.", "英文對我的工作很重要。"],
+["number", "noun 名詞", "/ˈnʌm.bɚ/", "A1", "數字；號碼", "a figure like 1, 2, 3", "What is your phone number?", "你的電話號碼是幾號？", "Seven is my lucky number.", "七是我的幸運數字。"],
+["first", "adjective / adverb 形容詞／副詞", "/fɝːst/", "A1", "第一的；首先", "first in order; before anything else", "This is my first job.", "這是我的第一份工作。", "First, wash your hands.", "首先，洗手。"],
+["street", "noun 名詞", "/striːt/", "A1", "街道（城市的路）", "a road in a city", "The shop is on this street.", "店在這條街上。", "Cross the street carefully.", "小心過馬路。"],
+["bus", "noun 名詞", "/bʌs/", "A1", "公車（載很多人的車）", "a large vehicle for many people", "I take the bus to work.", "我搭公車上班。", "The bus is late.", "公車誤點了。"],
+["train", "noun 名詞", "/treɪn/", "A1", "火車（鐵路列車）", "a vehicle that runs on rails", "The train arrives at ten.", "火車十點到。", "We went to Taipei by train.", "我們搭火車去台北。"],
+["station", "noun 名詞", "/ˈsteɪ.ʃən/", "A1", "車站（等車的地方）", "a place where buses or trains stop", "The station is near my home.", "車站在我家附近。", "Meet me at the station.", "在車站跟我碰面。"],
+["airport", "noun 名詞", "/ˈer.pɔːrt/", "A1", "機場（搭飛機的地方）", "a place where planes take off and land", "The airport is far from here.", "機場離這裡很遠。", "We arrived at the airport early.", "我們提早到機場。"],
+["shop", "noun 名詞", "/ʃɑːp/", "A1", "商店（小店或專門店）", "a small place that sells things", "There is a shop near my house.", "我家附近有一家商店。", "The shop opens at nine.", "商店九點開門。"],
+["store", "noun 名詞", "/stɔːr/", "A1", "商店（美式常用說法）", "a place that sells goods", "I buy food at the store.", "我在店裡買食物。", "The store is closed on Monday.", "這家店星期一休息。"],
+["market", "noun 名詞", "/ˈmɑːr.kɪt/", "A1", "市場（買菜的地方）", "a place where people buy and sell things, especially food", "Mom buys vegetables at the market.", "媽媽在市場買菜。", "The night market is famous.", "夜市很有名。"],
+["restaurant", "noun 名詞", "/ˈres.tə.rɑːnt/", "A1", "餐廳（吃飯的店）", "a place where you buy and eat meals", "This restaurant is popular.", "這家餐廳很受歡迎。", "We had dinner at a restaurant.", "我們在餐廳吃晚餐。"],
+["hotel", "noun 名詞", "/hoʊˈtel/", "A1", "飯店；旅館（住宿）", "a place where travelers sleep", "We stayed at a hotel.", "我們住在一家飯店。", "The hotel is near the station.", "飯店在車站附近。"],
+["park", "noun 名詞", "/pɑːrk/", "A1", "公園（休閒綠地）", "an open green area in a city", "Children play in the park.", "小孩在公園玩。", "I run in the park every morning.", "我每天早上在公園跑步。"],
+["bank", "noun 名詞", "/bæŋk/", "A1", "銀行（存錢的地方）", "a place that keeps money safe", "I put money in the bank.", "我把錢存在銀行。", "The bank is on the corner.", "銀行在轉角。"],
+["hospital", "noun 名詞", "/ˈhɑː.spɪ.t̬əl/", "A1", "醫院（看病的地方）", "a place where sick people get help", "He works at a hospital.", "他在醫院工作。", "Go to the hospital if you feel sick.", "不舒服就去醫院。"],
+["office", "noun 名詞", "/ˈɑː.fɪs/", "A1", "辦公室（工作的地方）", "a room or building where people work", "My office is downtown.", "我的辦公室在市中心。", "She is in the office now.", "她現在在辦公室。"],
+["school", "noun 名詞", "/skuːl/", "A1", "學校（上課的地方）", "a place where students learn", "I go to school by bus.", "我搭公車去學校。", "School starts at eight.", "學校八點上課。"],
+["phone", "noun 名詞", "/foʊn/", "A1", "手機；電話", "a device for talking to people far away", "My phone is new.", "我的手機是新的。", "Call me on my phone.", "打我手機。"],
+["computer", "noun 名詞", "/kəmˈpjuː.t̬ɚ/", "A1", "電腦（桌機筆電）", "an electronic machine for work and games", "I work on a computer.", "我用電腦工作。", "The computer is slow today.", "電腦今天很慢。"],
+["car", "noun 名詞", "/kɑːr/", "A1", "汽車（小客車）", "a vehicle with four wheels", "He drives a car to work.", "他開車上班。", "Our car is white.", "我們的車是白色的。"],
+["sun", "noun 名詞", "/sʌn/", "A1", "太陽（天上的太陽）", "the bright star that gives light", "The sun is strong today.", "今天太陽很大。", "The sun rises in the east.", "太陽從東邊升起。"],
+["rain", "noun 名詞", "/reɪn/", "A1", "雨（下雨的雨）", "water falling from clouds", "Rain is coming.", "要下雨了。", "I like the sound of rain.", "我喜歡雨聲。"],
+["arrive", "verb 動詞", "/əˈraɪv/", "A1", "到達（抵達某地）", "to reach a place", "We arrive at school at eight.", "我們八點到學校。", "The train arrives soon.", "火車快到了。"],
+["leave", "verb 動詞", "/liːv/", "A1", "離開；留下（東西）", "to go away from a place; to not take something with you", "I leave home at seven.", "我七點出門。", "Don't leave your bag here.", "不要把包包留在這裡。"],
+["return", "verb 動詞", "/rɪˈtɝːn/", "A2", "回來；歸還／退貨（把東西還回去）", "to come back; to give something back", "Please return the book tomorrow.", "請明天還書。", "He returned home late.", "他很晚才回家。"],
+["stay", "verb 動詞", "/steɪ/", "A1", "待著；暫住（留在某地）", "to remain in a place", "Stay home and rest.", "待在家休息。", "We stayed at a hotel.", "我們住了一家飯店。"],
+["visit", "verb 動詞", "/ˈvɪz.ɪt/", "A1", "拜訪；參觀（去看人或地方）", "to go to see a person or place", "I visit my parents on Sunday.", "我星期天去看爸媽。", "Many tourists visit Taiwan.", "很多遊客來台灣旅遊。"],
+["travel", "verb 動詞", "/ˈtræv.əl/", "A1", "旅行（去外地或國外）", "to go to places far away", "I want to travel to Japan.", "我想去日本旅行。", "She travels for work.", "她因工作出差。"],
+["call", "verb 動詞", "/kɑːl/", "A1", "打電話；叫（叫計程車）", "to phone someone, or to ask someone to come", "Call me tonight.", "今晚打給我。", "Please call a taxi.", "請叫一台計程車。"],
+["send", "verb 動詞", "/send/", "A1", "寄出；傳送（郵件、包裹）", "to make something go to someone", "Send me an email.", "寄電子郵件給我。", "I sent the package yesterday.", "我昨天寄了包裹。"],
+["receive", "verb 動詞", "/rɪˈsiːv/", "A2", "收到（郵件、禮物）", "to get something sent to you", "I received your email.", "我收到你的郵件了。", "She received a gift.", "她收到一份禮物。"],
+["remember", "verb 動詞", "/rɪˈmem.bɚ/", "A1", "記得（沒忘記）；記得要做", "to keep something in your mind", "Remember to bring your book.", "記得帶書。", "I remember his name.", "我記得他的名字。"],
+["forget", "verb 動詞", "/fɚˈɡet/", "A1", "忘記（想不起來）", "to not remember something", "Don't forget your keys.", "不要忘記鑰匙。", "I forgot her birthday.", "我忘了她的生日。"],
+["understand", "verb 動詞", "/ˌʌn.dɚˈstænd/", "A1", "明白；懂（懂意思）", "to know the meaning of something", "I understand the question.", "我懂這個問題。", "Do you understand?", "你懂嗎？"],
+["hope", "verb 動詞", "/hoʊp/", "A1", "希望（希望好事發生）", "to wish for something good", "I hope you feel better.", "希望你好一點。", "I hope to see you soon.", "希望很快見到你。"],
+["try", "verb 動詞", "/traɪ/", "A1", "試；努力（再試一次）", "to attempt to do something", "Try again.", "再試一次。", "I try to exercise every day.", "我努力每天運動。"],
+["use", "verb 動詞", "/juːz/", "A1", "使用（用手機、工具）", "to do something with a thing, tool, or app", "Use this pen.", "用這支筆。", "How do I use this app?", "這個應用程式怎麼用？"],
+["find", "verb 動詞", "/faɪnd/", "A1", "找到；發現（找到工作）", "to get or see something you were looking for", "I can't find my key.", "我找不到鑰匙。", "She found a new job.", "她找到新工作。"],
+["lose", "verb 動詞", "/luːz/", "A1", "遺失；輸（輸掉比賽）", "to not have something anymore; to not win", "Don't lose your phone.", "不要弄丟手機。", "Our team lost the game.", "我們隊輸了比賽。"],
+["win", "verb 動詞", "/wɪn/", "A1", "贏；獲勝（贏得比賽）", "to succeed in a game or contest", "We won the game.", "我們贏了比賽。", "I want to win.", "我想贏。"],
+["change", "verb 動詞", "/tʃeɪndʒ/", "A1", "改變；換（換衣服）", "to become different, or to put on different clothes", "People change over time.", "人會隨時間改變。", "Please change your clothes.", "請換衣服。"],
+["stop", "verb 動詞", "/stɑːp/", "A1", "停下來；停止", "to no longer move or do something", "Stop here, please.", "請在這裡停。", "The rain stopped.", "雨停了。"],
+["young", "adjective 形容詞", "/jʌŋ/", "A1", "年輕的（年紀小）", "not old", "She is young and strong.", "她年輕又強壯。", "Young people like music.", "年輕人喜歡音樂。"],
+["beautiful", "adjective 形容詞", "/ˈbjuː.t̬ə.fəl/", "A1", "美麗的；美好的（日子）", "very pretty or very nice", "Taiwan is a beautiful island.", "台灣是美麗的島嶼。", "What a beautiful day!", "多美好的一天！"],
+["quiet", "adjective 形容詞", "/ˈkwaɪ.ət/", "A1", "安靜的（沒聲音）", "making little noise", "The library is quiet.", "圖書館很安靜。", "Please be quiet.", "請安靜。"],
+["loud", "adjective 形容詞", "/laʊd/", "A1", "大聲的（聲音大）", "making a lot of noise", "The music is too loud.", "音樂太大聲了。", "He has a loud voice.", "他聲音很大。"],
+["strong", "adjective 形容詞", "/strɑːŋ/", "A1", "強壯的（力氣大）；濃的（咖啡）", "having a lot of power; having a strong taste", "He is strong and healthy.", "他強壯又健康。", "Strong coffee, please.", "請給我濃咖啡。"],
+["weak", "adjective 形容詞", "/wiːk/", "A1", "虛弱的（沒力氣）；弱的（訊號）", "not strong", "I feel weak today.", "我今天覺得虛弱。", "The signal is weak.", "訊號很弱。"],
+["busy", "adjective 形容詞", "/ˈbɪz.i/", "A1", "忙碌的（沒空）；（店）人多忙碌的", "having a lot to do, or full of activity", "I am busy today.", "我今天很忙。", "The shop is busy on weekends.", "這家店週末很忙。"],
+["ready", "adjective 形容詞", "/ˈred.i/", "A1", "準備好的；已備好的（晚餐好了）", "prepared and able to begin or be used", "Are you ready?", "你準備好了嗎？", "Dinner is ready.", "晚餐好了。"],
+["important", "adjective 形容詞", "/ɪmˈpɔːr.tənt/", "A1", "重要的（影響很大）", "having great value or effect", "Health is important.", "健康很重要。", "This is an important meeting.", "這是重要的會議。"],
+["different", "adjective 形容詞", "/ˈdɪf.ɚ.ənt/", "A1", "不同的（和別的不一樣）", "not the same", "We have different ideas.", "我們想法不同。", "This one is different.", "這個不一樣。"],
+["same", "adjective 形容詞", "/seɪm/", "A1", "相同的（一模一樣）", "exactly like another", "We wear the same shirt.", "我們穿一樣的襯衫。", "See you at the same time tomorrow.", "明天同一時間見。"],
+["other", "adjective 形容詞", "/ˈʌð.ɚ/", "A1", "其他的（其他人）；剩下的那一個（特指）", "different from, or in addition to, the one already mentioned", "Ask other people.", "問其他人。", "The other book is mine.", "另一本書是我的。"],
+["another", "adjective 形容詞", "/əˈnʌð.ɚ/", "A1", "另一個；再一個（再來一杯）", "one more; a different one", "Can I have another cup?", "可以再給我一杯嗎？", "Try another way.", "試試另一種方法。"],
+["many", "determiner 限定詞", "/ˈmen.i/", "A1", "很多（修飾可數名詞，如人、書）", "a large number of", "Many people came today.", "今天來了很多人。", "How many books do you have?", "你有幾本書？"],
+["much", "determiner 限定詞", "/mʌtʃ/", "A1", "很多（修飾不可數名詞）；多少（問價格）", "a large amount of; used to ask about amount or price", "I don't have much time.", "我沒有太多時間。", "How much is it?", "多少錢？"],
+["some", "determiner 限定詞", "/sʌm/", "A1", "一些；有些（多用於肯定句）", "a small amount or number", "I want some water.", "我想要一些水。", "Some people like tea.", "有些人喜歡茶。"],
+["any", "determiner 限定詞", "/ˈen.i/", "A1", "任何；一些（疑問、否定句）", "some or even one, in questions and negative sentences", "Do you have any questions?", "你有任何問題嗎？", "I don't have any money.", "我沒有錢。"],
+["always", "adverb 副詞", "/ˈɑːl.weɪz/", "A1", "總是（每次都）", "every time", "She always smiles.", "她總是微笑。", "I always get up early.", "我總是早起。"],
+["usually", "adverb 副詞", "/ˈjuː.ʒu.ə.li/", "A1", "通常（大部分時候）", "most of the time", "I usually walk to work.", "我通常走路上班。", "It usually rains in June.", "六月通常會下雨。"],
+["sometimes", "adverb 副詞", "/ˈsʌm.taɪmz/", "A1", "有時候（偶爾發生）", "on some occasions", "Sometimes I cook at home.", "我有時候在家煮飯。", "He is sometimes late.", "他有時候遲到。"],
+["never", "adverb 副詞", "/ˈnev.ɚ/", "A1", "從不（一次都沒有）", "not at any time", "I never smoke.", "我從不抽菸。", "Never give up.", "永不放棄。"],
+["often", "adverb 副詞", "/ˈɑːf.ən/", "A1", "常常（次數多）", "many times", "We often meet on weekends.", "我們常在週末見面。", "How often do you exercise?", "你多久運動一次？"],
+["job", "noun 名詞", "/dʒɑːb/", "A1", "工作；職位（有薪水的工作）", "the work a person does for money", "She got a new job.", "她找到新工作。", "I like my job.", "我喜歡我的工作。"],
+["boss", "noun 名詞", "/bɑːs/", "A1", "老闆；上司（口語）", "the person in charge at work", "My boss is kind.", "我老闆人很好。", "Ask your boss first.", "先問你的老闆。"],
+["customer", "noun 名詞", "/ˈkʌs.tə.mɚ/", "A1", "顧客（買東西的人）", "a person who buys things", "The customer is always right.", "顧客永遠是對的。", "Many customers come at noon.", "中午來很多顧客。"],
+["price", "noun 名詞", "/praɪs/", "A1", "價格（標價多少）", "the amount of money something costs", "The price is too high.", "價格太高了。", "What is the price of this bag?", "這個包包多少錢？"],
+["cheap", "adjective 形容詞", "/tʃiːp/", "A1", "便宜的（價格低）", "costing little money", "This shirt is cheap.", "這件襯衫很便宜。", "Cheap food can be delicious.", "便宜的食物也可以很好吃。"],
+["expensive", "adjective 形容詞", "/ɪkˈspen.sɪv/", "A1", "貴的（價格高）", "costing a lot of money", "That car is expensive.", "那台車很貴。", "This restaurant is too expensive.", "這家餐廳太貴了。"],
+["order", "noun 名詞", "/ˈɔːr.dɚ/", "A2", "訂單；所點的餐點", "a request to buy or be served something", "Your order is ready.", "你的餐點好了。", "We received a big order.", "我們收到一筆大訂單。"],
+["table", "noun 名詞", "/ˈteɪ.bəl/", "A1", "桌子（放東西的桌）", "furniture with a flat top", "Put the book on the table.", "把書放在桌上。", "A table for two, please.", "請給我們兩人桌。"],
+["angry", "adjective 形容詞", "/ˈæŋ.ɡri/", "A1", "生氣的（發脾氣）", "feeling mad", "He is angry with me.", "他對我生氣。", "Don't be angry.", "不要生氣。"],
+["afraid", "adjective 形容詞", "/əˈfreɪd/", "A1", "害怕的（怕某人或某事）", "feeling fear", "She is afraid of dogs.", "她怕狗。", "Don't be afraid.", "不要害怕。"],
+["surprised", "adjective 形容詞", "/sɚˈpraɪzd/", "A2", "驚訝的（沒想到）", "feeling surprise about something unexpected", "I was surprised by the news.", "我對這個消息很驚訝。", "She looked surprised.", "她看起來很驚訝。"],
+["careful", "adjective 形容詞", "/ˈker.fəl/", "A1", "小心的；仔細的", "taking care to avoid mistakes", "Be careful on the road.", "在路上要小心。", "He is a careful driver.", "他開車很小心。"],
+["safe", "adjective 形容詞", "/seɪf/", "A2", "安全的（沒有危險）", "not in danger", "This area is safe.", "這個地區很安全。", "Have a safe trip.", "祝你旅途平安。"],
+["build", "verb 動詞", "/bɪld/", "A1", "建造；蓋；增強（肌肉）", "to make a building; to make something stronger", "They build houses here.", "他們在這裡蓋房子。", "Exercise builds muscle.", "運動能增肌。"],
+["break", "verb 動詞", "/breɪk/", "A1", "打破；弄壞", "to damage something so it separates into pieces", "Don't break the cup.", "不要打破杯子。", "He broke the window.", "他打破了窗戶。"],
+["teach", "verb 動詞", "/tiːtʃ/", "A1", "教（教人知識或技能）", "to help someone learn", "She teaches English.", "她教英文。", "Teach me how to cook.", "教我怎麼煮菜。"],
+["practice", "verb 動詞", "/ˈpræk.tɪs/", "A1", "練習（反覆做來變熟練）", "to do something again and again to improve", "Practice speaking every day.", "每天練習說英文。", "I practice English every morning.", "我每天早上練習英文。"],
+["exam", "noun 名詞", "/ɪɡˈzæm/", "A1", "考試（測驗）", "a formal test", "I have an exam tomorrow.", "我明天有考試。", "The TOEIC exam is in June.", "多益考試在六月。"],
+["left", "noun 名詞", "/left/", "A1", "左邊（左手邊）", "the side opposite right", "The school is on your left.", "學校在你的左邊。", "The bank is on your left.", "銀行在你的左邊。"],
+["right", "noun / adjective 名詞／形容詞", "/raɪt/", "A1", "右邊；正確的（說得對）", "the side opposite left; correct", "The bank is on your right.", "銀行在你的右邊。", "You are right.", "你說得對。"],
+["agree", "verb 動詞", "/əˈɡriː/", "A1", "同意（意見相同）", "to have the same opinion", "I agree with you.", "我同意你。", "We agreed on the plan.", "我們同意這個計畫。"],
+["decide", "verb 動詞", "/dɪˈsaɪd/", "A1", "決定（想好要做）", "to choose after thinking", "Decide quickly.", "快點決定。", "She decided to study English.", "她決定學英文。"],
+["explain", "verb 動詞", "/ɪkˈspleɪn/", "A1", "解釋；說明（講清楚）", "to make something clear", "Please explain this word.", "請解釋這個字。", "He explained the rule to us.", "他向我們解釋規則。"],
+["choose", "verb 動詞", "/tʃuːz/", "A1", "選擇；挑選", "to pick one from several", "Choose a color you like.", "選一個你喜歡的顏色。", "You can choose either one.", "你選哪一個都可以。"],
+["possible", "adjective 形容詞", "/ˈpɑː.sə.bəl/", "A1", "可能的（做得到）", "able to happen or be done", "Is it possible to finish today?", "今天有可能做完嗎？", "Anything is possible.", "一切皆有可能。"],
+["necessary", "adjective 形容詞", "/ˈnes.ə.ser.i/", "B1", "必要的（必須的）", "needed; must be done", "Sleep is necessary for health.", "睡眠對健康是必要的。", "Is it necessary to book?", "需要預訂嗎？"],
+["useful", "adjective 形容詞", "/ˈjuːs.fəl/", "A1", "有用的（幫得上忙）", "helpful for a purpose", "This app is useful.", "這個應用程式很有用。", "English is useful at work.", "英文在工作上很有用。"],
+["popular", "adjective 形容詞", "/ˈpɑː.pjə.lɚ/", "A1", "受歡迎的（很多人喜歡）", "liked by many people", "This song is popular.", "這首歌很受歡迎。", "The restaurant is popular with students.", "這家餐廳受學生歡迎。"],
+["famous", "adjective 形容詞", "/ˈfeɪ.məs/", "A1", "有名的（大家知道）", "known by many people", "He is a famous singer.", "他是有名的歌手。", "Taipei 101 is famous.", "台北101很有名。"],
+["special", "adjective 形容詞", "/ˈspeʃ.əl/", "A1", "特別的（不一樣）", "different from usual; important", "Today is a special day.", "今天是特別的日子。", "We have a special price today.", "我們今天有特價。"],
+["normal", "adjective 形容詞", "/ˈnɔːr.məl/", "A2", "正常的；平常的", "usual; as expected", "It is normal to feel nervous.", "緊張是正常的。", "It is a normal day.", "今天是平常的一天。"],
+["wonderful", "adjective 形容詞", "/ˈwʌn.dɚ.fəl/", "A1", "很棒的；精彩的", "very good; delightful", "We had a wonderful time.", "我們玩得很開心。", "What a wonderful idea!", "多棒的想法！"],
+["terrible", "adjective 形容詞", "/ˈter.ə.bəl/", "A1", "糟透的；可怕的", "very bad", "The weather is terrible.", "天氣糟透了。", "I feel terrible today.", "我今天很不舒服。"],
+["excellent", "adjective 形容詞", "/ˈek.səl.ənt/", "A1", "優秀的；極好的", "extremely good", "Your English is excellent.", "你的英文很優秀。", "Excellent work!", "做得非常好！"],
+["perfect", "adjective 形容詞", "/ˈpɝː.fɪkt/", "A1", "完美的（沒缺點）", "without any mistakes", "Your answer is perfect.", "你的答案很完美。", "This is the perfect gift.", "這是完美的禮物。"]
 ];
 
 /* TOEIC scenario words, appended to the basic list above. */
@@ -2320,8 +2324,8 @@ function progressBar(done,total){
 function relatedLine(title,items){
   if(!items||!items.length) return "";
   return '<p class="rel"><b>'+title+"：</b>"+items.map(function(it){
-    return '<button type="button" class="clickword font-en" data-act="word" data-word="'+
-      esc(it.word)+'" aria-label="查看單字 '+esc(it.word)+' 的翻譯與唸法">'+
+    return '<button type="button" class="clickword font-en" data-act="speak" data-text="'+
+      esc(it.word)+'" aria-label="朗讀 '+esc(it.word)+'">'+
       esc(it.word)+'</button><span class="dim">（'+esc(it.meaningZh)+"）</span>";
   }).join("、")+"</p>";
 }
@@ -2333,11 +2337,15 @@ function breakdownHtml(card){
         "這個字沒有明顯的詞根詞綴，整字記就好。")+"</p>";
   }
   var html='<div class="split font-en">'+b.parts.map(function(p,i){
-    return (i>0?'<span class="plus">+</span>':"")+"<span>"+esc(p.part)+"</span>";
+    return (i>0?'<span class="plus">+</span>':"")+
+      '<button type="button" class="tap-inline font-en" data-act="speak" data-text="'+
+      esc(p.part.replace(/^-|-$/g,""))+'" aria-label="朗讀 '+esc(p.part)+'">'+
+      esc(p.part)+"</button>";
   }).join("")+"</div>";
   html+=b.parts.map(function(p){
-    return '<div class="part-row"><span class="font-en bold">'+esc(p.part)+
-      '</span><span class="kind">'+esc(p.kindZh)+"</span><span>"+
+    return '<div class="part-row"><button type="button" class="tap-inline font-en bold" data-act="speak" data-text="'+
+      esc(p.part.replace(/^-|-$/g,""))+'" aria-label="朗讀 '+esc(p.part)+'">'+
+      esc(p.part)+'</button><span class="kind">'+esc(p.kindZh)+"</span><span>"+
       esc(p.meaningZh)+"</span></div>";
   }).join("");
   if(b.noteZh) html+='<p class="note">'+esc(b.noteZh)+"</p>";
@@ -2347,17 +2355,18 @@ function breakdownHtml(card){
 function exampleBlock(en,zh){
   if(!en) return "";
   return '<div class="ex"><span class="tag">例句</span>'+
-    clickableSentence(en)+'</div><div class="ex-zh">'+esc(zh)+
-    '</div><div style="margin-top:.35rem">'+
-    speakerBtn(en,"例句 "+en)+"</div>";
+    '<button type="button" class="tap-sentence font-en" data-act="speak" data-text="'+
+    esc(en)+'" aria-label="朗讀例句 '+esc(en)+'">'+esc(en)+"</button></div>"+
+    '<div class="ex-zh">'+esc(zh)+"</div>";
 }
 function entryDetailsHtml(card,showMeaning){
   var html="";
   if(showMeaning&&card.meaningZh)
     html+='<p class="meaning font-display">'+esc(card.meaningZh)+"</p>";
   if(card.definitionEn)
-    html+='<p class="font-en dim" style="font-style:italic;line-height:1.6">'+
-      esc(card.definitionEn)+"</p>";
+    html+='<button type="button" class="tap-sentence font-en dim" data-act="speak" data-text="'+
+      esc(card.definitionEn)+'" aria-label="朗讀英英定義" style="font-style:italic;line-height:1.6">'+
+      esc(card.definitionEn)+"</button>";
   html+=exampleBlock(card.example,card.exampleZh);
   html+=exampleBlock(card.example2,card.example2Zh);
   html+=relatedLine("相似詞",card.synonyms);
@@ -2434,12 +2443,14 @@ function lookupHtml(){
   if(S.lookupEntry){
     var e=S.lookupEntry;
     html+='<article class="card" style="margin-top:.8rem">'+
-      '<h3 class="font-en" style="font-size:1.9rem;margin:0">'+esc(e.word)+"</h3>"+
+      '<h3 style="margin:0"><button type="button" class="font-en tap-word" data-act="speak" data-text="'+
+      esc(e.word)+'" aria-label="朗讀單字 '+esc(e.word)+
+      '" style="font-size:1.9rem;font-weight:700">'+esc(e.word)+"</button></h3>"+
       '<p class="meaning font-display">'+esc(e.meaningZh)+"</p>"+
       '<p class="small dim">'+esc(e.partOfSpeech)+
       (e.cefr?" · "+esc(e.cefr):"")+"</p>"+
       (e.phonetic?'<p class="phonetic font-en">'+esc(e.phonetic)+"</p>":"")+
-      '<div style="margin-top:.6rem">'+speakerBtn(e.word,"單字 "+e.word)+"</div>"+
+      ""+
       entryDetailsHtml(e,false)+saveWordBtnHtml(e)+"</article>";
   }
   return html+"</section>";
@@ -2495,16 +2506,17 @@ function cardViewHtml(){
     if(!card.example) panel+='<p class="small dim" style="margin-top:.8rem">這個字還沒有例句。</p>';
   }else if(cv.tab==="definition"){
     panel=card.definitionEn?
-      '<p class="font-en" style="font-size:1.15rem;font-style:italic;line-height:1.65;margin-top:.8rem">'+
-        esc(card.definitionEn)+"</p>":
+      '<button type="button" class="tap-sentence font-en" data-act="speak" data-text="'+
+        esc(card.definitionEn)+'" aria-label="朗讀英英定義" style="font-size:1.15rem;font-style:italic;line-height:1.65;margin-top:.8rem">'+
+        esc(card.definitionEn)+"</button>":
       '<p class="small dim" style="margin-top:.8rem">這個字還沒有英英定義。</p>';
     if(card.memoryTipZh)
       panel+='<p class="note">記法／用法：'+esc(card.memoryTipZh)+"</p>";
   }else if(cv.tab==="synonyms"){
     if(card.synonyms&&card.synonyms.length){
       panel=card.synonyms.map(function(s){
-        return '<div class="syn-row"><button type="button" class="sw font-en" data-act="word" data-word="'+
-          esc(s.word)+'" aria-label="查看單字 '+esc(s.word)+' 的翻譯與唸法">'+
+        return '<div class="syn-row"><button type="button" class="sw font-en" data-act="speak" data-text="'+
+          esc(s.word)+'" aria-label="朗讀 '+esc(s.word)+'">'+
           esc(s.word)+'</button><span class="sm">'+esc(s.meaningZh)+"</span></div>";
       }).join("");
     }else panel='<p class="small dim" style="margin-top:.8rem">這個字沒有常用的相似詞。</p>';
@@ -2523,14 +2535,14 @@ function cardViewHtml(){
       "</span>":"")+"</div>"+
     '<div class="body"><article>'+
     '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:.8rem">'+
-    '<div style="min-width:0"><h3 class="word-big font-en">'+esc(card.word)+"</h3>"+
+    '<div style="min-width:0"><h3 style="margin:0"><button type="button" class="word-big font-en tap-word" data-act="speak" data-text="'+
+    esc(card.word)+'" aria-label="朗讀單字 '+esc(card.word)+'">'+esc(card.word)+"</button></h3>"+
     '<p class="meaning font-display">'+esc(card.meaningZh)+
     ((card.partOfSpeech||card.cefr)?
       '<span class="pos">'+esc(card.partOfSpeech)+
       (card.cefr?" · "+esc(card.cefr):"")+"</span>":"")+"</p>"+
     (card.phonetic?'<p class="phonetic font-en">'+esc(card.phonetic)+"</p>":"")+
-    '</div><div style="flex-shrink:0;padding-top:.3rem">'+
-    speakerBtn(card.word,"單字 "+card.word)+"</div></div>"+
+    "</div></div>"+
     '<div class="tabs" role="tablist" aria-label="單字卡內容分頁">'+
     tabs.map(function(t){
       return '<button type="button" role="tab" class="font-display" data-act="card-tab" data-tab="'+
@@ -2553,12 +2565,14 @@ function detailHtml(){
     esc(card.word)+' 的單字詳情">'+
     '<button type="button" class="scrim" data-act="close-detail" aria-label="關閉單字詳情"></button>'+
     '<div class="modal"><div style="display:flex;align-items:flex-start;justify-content:space-between;gap:.8rem">'+
-    '<div style="min-width:0"><h3 class="font-en" style="font-size:1.9rem;margin:0;overflow-wrap:anywhere">'+
-    esc(card.word)+"</h3>"+
+    '<div style="min-width:0"><h3 style="margin:0"><button type="button" class="font-en tap-word" data-act="speak" data-text="'+
+    esc(card.word)+'" aria-label="朗讀單字 '+esc(card.word)+
+    '" style="font-size:1.9rem;font-weight:700;overflow-wrap:anywhere">'+
+    esc(card.word)+"</button></h3>"+
     ((card.partOfSpeech||card.cefr)?'<p class="small dim" style="margin:.3rem 0 0">'+
       esc(card.partOfSpeech)+(card.cefr?" · "+esc(card.cefr):"")+"</p>":"")+
     '</div><button type="button" class="btn" data-act="close-detail">關閉</button></div>'+
-    '<div style="margin-top:.7rem">'+speakerBtn(card.word,"單字 "+card.word)+"</div>"+
+    ""+
     (card.phonetic?'<p class="phonetic font-en">'+esc(card.phonetic)+"</p>":"")+
     entryDetailsHtml(card,true)+saveWordBtnHtml(card)+"</div></div>";
 }
@@ -2677,8 +2691,9 @@ function testHtml(){
   if(t.revealed){
     html+='<div class="note"><p class="small dim" style="margin:0">答案是（照著拼一次送出）：</p>'+
       '<p class="font-en bold" style="font-size:1.9rem;margin:.2rem 0">'+
-      esc(card.word)+'</p><div>'+speakerBtn(card.word,"單字 "+card.word)+
-      "</div></div>";
+      '<button type="button" class="tap-word font-en bold" data-act="speak" data-text="'+
+      esc(card.word)+'" aria-label="朗讀單字 '+esc(card.word)+
+      '" style="font-size:1.9rem">'+esc(card.word)+"</button></p></div>";
   }
   html+='<form id="test-form" style="margin-top:1rem">'+
     '<label class="sr-only" for="test-answer">填入英文拼字</label>'+
@@ -2731,7 +2746,8 @@ function feedbackHtml(t){
   }
   html+='<p class="small bold dim" style="margin:.6rem 0 0">'+
     (r.correct&&!r.acceptedAlternative?"正確拼字":"這題的答案")+"</p>"+
-    '<h3 class="answer-big font-en">'+esc(r.word)+"</h3>";
+    '<h3 style="margin:0"><button type="button" class="answer-big font-en tap-word" data-act="speak" data-text="'+
+    esc(r.word)+'" aria-label="朗讀單字 '+esc(r.word)+'">'+esc(r.word)+"</button></h3>";
   if(r.differenceZh)
     html+='<p class="white-note">'+esc(r.differenceZh)+"</p>";
   html+='<p class="bold" style="font-size:1.25rem;margin:.4rem 0 0">'+
@@ -2741,9 +2757,7 @@ function feedbackHtml(t){
       esc(fb.partOfSpeech)+"</p>";
   if(r.phonetic)
     html+='<p class="phonetic font-en">'+esc(r.phonetic)+"</p>";
-  html+='<div style="display:flex;align-items:center;gap:.5rem;margin-top:.7rem">'+
-    speakerBtn(r.word,"單字 "+r.word)+
-    '<span class="kbd-hint dim">Alt+R 重聽</span></div>';
+  html+='<p class="kbd-hint dim" style="margin:.5rem 0 0">點單字重聽，或按 Alt+R</p>';
   if(r.example) html+=exampleBlock(r.example,r.exampleZh);
   html+='<p class="white-note">'+esc(scheduleNote)+
     '<span class="dim"> 已通過 '+testPassedCount()+" / "+t.items.length+
