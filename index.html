@@ -99,6 +99,16 @@ main{max-width:42rem;margin:0 auto;padding:1rem 1rem 4rem}
 .tap-word:active,.tap-sentence:active,.tap-inline:active{background:var(--surface-alt);border-radius:.35rem}
 .tap-sentence{display:block;width:100%;text-align:left;background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;line-height:inherit}
 .tap-inline{background:none;border:0;padding:0 .1rem;font:inherit;color:inherit;cursor:pointer;text-align:left}
+.tap-block{display:block;width:100%;text-align:left;background:none;border:0;color:inherit;
+  font:inherit;cursor:pointer;border-radius:.6rem;padding:.5rem .6rem;margin-left:-.6rem;margin-right:-.6rem}
+.tap-block:active{background:var(--surface-alt)}
+.tap-block .meaning,.tap-block .phonetic{display:block}
+button.syn-row{width:100%;background:none;border:0;border-bottom:1px solid var(--border);
+  color:inherit;font:inherit;cursor:pointer;text-align:left;border-radius:.4rem}
+button.syn-row:active{background:var(--surface-alt)}
+button.part-row{width:100%;background:none;border:0;color:inherit;font:inherit;cursor:pointer;
+  text-align:left;border-radius:.4rem;padding:.35rem .4rem;margin-left:-.4rem}
+button.part-row:active{background:var(--surface-alt)}
 .rel{margin-top:.6rem;font-size:.9rem;line-height:1.7}
 .rel b{color:var(--dim)}
 .note{margin-top:.8rem;border-radius:.6rem;background:var(--surface-alt);padding:.6rem .8rem;
@@ -2324,9 +2334,10 @@ function progressBar(done,total){
 function relatedLine(title,items){
   if(!items||!items.length) return "";
   return '<p class="rel"><b>'+title+"：</b>"+items.map(function(it){
-    return '<button type="button" class="clickword font-en" data-act="speak" data-text="'+
-      esc(it.word)+'" aria-label="朗讀 '+esc(it.word)+'">'+
-      esc(it.word)+'</button><span class="dim">（'+esc(it.meaningZh)+"）</span>";
+    return '<button type="button" class="tap-inline" data-act="speak" data-text="'+
+      esc(it.word)+'" aria-label="朗讀 '+esc(it.word)+'" style="padding:.3rem .4rem">'+
+      '<span class="clickword font-en">'+esc(it.word)+
+      '</span><span class="dim">（'+esc(it.meaningZh)+"）</span></button>";
   }).join("、")+"</p>";
 }
 function breakdownHtml(card){
@@ -2343,10 +2354,10 @@ function breakdownHtml(card){
       esc(p.part)+"</button>";
   }).join("")+"</div>";
   html+=b.parts.map(function(p){
-    return '<div class="part-row"><button type="button" class="tap-inline font-en bold" data-act="speak" data-text="'+
+    return '<button type="button" class="part-row" data-act="speak" data-text="'+
       esc(p.part.replace(/^-|-$/g,""))+'" aria-label="朗讀 '+esc(p.part)+'">'+
-      esc(p.part)+'</button><span class="kind">'+esc(p.kindZh)+"</span><span>"+
-      esc(p.meaningZh)+"</span></div>";
+      '<span class="font-en bold">'+esc(p.part)+'</span><span class="kind">'+
+      esc(p.kindZh)+"</span><span>"+esc(p.meaningZh)+"</span></button>";
   }).join("");
   if(b.noteZh) html+='<p class="note">'+esc(b.noteZh)+"</p>";
   html+=relatedLine("同家族的字",b.family);
@@ -2354,17 +2365,17 @@ function breakdownHtml(card){
 }
 function exampleBlock(en,zh){
   if(!en) return "";
-  return '<div class="ex"><span class="tag">例句</span>'+
-    '<button type="button" class="tap-sentence font-en" data-act="speak" data-text="'+
-    esc(en)+'" aria-label="朗讀例句 '+esc(en)+'">'+esc(en)+"</button></div>"+
-    '<div class="ex-zh">'+esc(zh)+"</div>";
+  return '<button type="button" class="tap-block ex" data-act="speak" data-text="'+
+    esc(en)+'" aria-label="朗讀例句 '+esc(en)+'"><span class="tag">例句</span>'+
+    '<span class="font-en">'+esc(en)+"</span>"+
+    '<span class="ex-zh" style="display:block">'+esc(zh)+"</span></button>";
 }
 function entryDetailsHtml(card,showMeaning){
   var html="";
   if(showMeaning&&card.meaningZh)
     html+='<p class="meaning font-display">'+esc(card.meaningZh)+"</p>";
   if(card.definitionEn)
-    html+='<button type="button" class="tap-sentence font-en dim" data-act="speak" data-text="'+
+    html+='<button type="button" class="tap-block font-en dim" data-act="speak" data-text="'+
       esc(card.definitionEn)+'" aria-label="朗讀英英定義" style="font-style:italic;line-height:1.6">'+
       esc(card.definitionEn)+"</button>";
   html+=exampleBlock(card.example,card.exampleZh);
@@ -2443,13 +2454,15 @@ function lookupHtml(){
   if(S.lookupEntry){
     var e=S.lookupEntry;
     html+='<article class="card" style="margin-top:.8rem">'+
-      '<h3 style="margin:0"><button type="button" class="font-en tap-word" data-act="speak" data-text="'+
-      esc(e.word)+'" aria-label="朗讀單字 '+esc(e.word)+
-      '" style="font-size:1.9rem;font-weight:700">'+esc(e.word)+"</button></h3>"+
-      '<p class="meaning font-display">'+esc(e.meaningZh)+"</p>"+
-      '<p class="small dim">'+esc(e.partOfSpeech)+
-      (e.cefr?" · "+esc(e.cefr):"")+"</p>"+
-      (e.phonetic?'<p class="phonetic font-en">'+esc(e.phonetic)+"</p>":"")+
+      '<button type="button" class="tap-block" data-act="speak" data-text="'+
+      esc(e.word)+'" aria-label="朗讀單字 '+esc(e.word)+'">'+
+      '<span class="font-en" style="display:block;font-size:1.9rem;font-weight:700">'+
+      esc(e.word)+"</span>"+
+      '<span class="meaning font-display">'+esc(e.meaningZh)+"</span>"+
+      '<span class="small dim" style="display:block">'+esc(e.partOfSpeech)+
+      (e.cefr?" · "+esc(e.cefr):"")+"</span>"+
+      (e.phonetic?'<span class="phonetic font-en">'+esc(e.phonetic)+"</span>":"")+
+      "</button>"+
       ""+
       entryDetailsHtml(e,false)+saveWordBtnHtml(e)+"</article>";
   }
@@ -2506,7 +2519,7 @@ function cardViewHtml(){
     if(!card.example) panel+='<p class="small dim" style="margin-top:.8rem">這個字還沒有例句。</p>';
   }else if(cv.tab==="definition"){
     panel=card.definitionEn?
-      '<button type="button" class="tap-sentence font-en" data-act="speak" data-text="'+
+      '<button type="button" class="tap-block font-en" data-act="speak" data-text="'+
         esc(card.definitionEn)+'" aria-label="朗讀英英定義" style="font-size:1.15rem;font-style:italic;line-height:1.65;margin-top:.8rem">'+
         esc(card.definitionEn)+"</button>":
       '<p class="small dim" style="margin-top:.8rem">這個字還沒有英英定義。</p>';
@@ -2515,9 +2528,10 @@ function cardViewHtml(){
   }else if(cv.tab==="synonyms"){
     if(card.synonyms&&card.synonyms.length){
       panel=card.synonyms.map(function(s){
-        return '<div class="syn-row"><button type="button" class="sw font-en" data-act="speak" data-text="'+
+        return '<button type="button" class="syn-row" data-act="speak" data-text="'+
           esc(s.word)+'" aria-label="朗讀 '+esc(s.word)+'">'+
-          esc(s.word)+'</button><span class="sm">'+esc(s.meaningZh)+"</span></div>";
+          '<span class="sw font-en">'+esc(s.word)+'</span><span class="sm">'+
+          esc(s.meaningZh)+"</span></button>";
       }).join("");
     }else panel='<p class="small dim" style="margin-top:.8rem">這個字沒有常用的相似詞。</p>';
     panel+=relatedLine("相反詞",card.antonyms);
@@ -2534,15 +2548,15 @@ function cardViewHtml(){
     (status?'<span class="badge" style="margin-left:auto">'+esc(status)+
       "</span>":"")+"</div>"+
     '<div class="body"><article>'+
-    '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:.8rem">'+
-    '<div style="min-width:0"><h3 style="margin:0"><button type="button" class="word-big font-en tap-word" data-act="speak" data-text="'+
-    esc(card.word)+'" aria-label="朗讀單字 '+esc(card.word)+'">'+esc(card.word)+"</button></h3>"+
-    '<p class="meaning font-display">'+esc(card.meaningZh)+
+    '<button type="button" class="tap-block" data-act="speak" data-text="'+
+    esc(card.word)+'" aria-label="朗讀單字 '+esc(card.word)+'">'+
+    '<span class="word-big font-en" style="display:block">'+esc(card.word)+"</span>"+
+    '<span class="meaning font-display">'+esc(card.meaningZh)+
     ((card.partOfSpeech||card.cefr)?
       '<span class="pos">'+esc(card.partOfSpeech)+
-      (card.cefr?" · "+esc(card.cefr):"")+"</span>":"")+"</p>"+
-    (card.phonetic?'<p class="phonetic font-en">'+esc(card.phonetic)+"</p>":"")+
-    "</div></div>"+
+      (card.cefr?" · "+esc(card.cefr):"")+"</span>":"")+"</span>"+
+    (card.phonetic?'<span class="phonetic font-en">'+esc(card.phonetic)+"</span>":"")+
+    "</button>"+
     '<div class="tabs" role="tablist" aria-label="單字卡內容分頁">'+
     tabs.map(function(t){
       return '<button type="button" role="tab" class="font-display" data-act="card-tab" data-tab="'+
@@ -2565,15 +2579,14 @@ function detailHtml(){
     esc(card.word)+' 的單字詳情">'+
     '<button type="button" class="scrim" data-act="close-detail" aria-label="關閉單字詳情"></button>'+
     '<div class="modal"><div style="display:flex;align-items:flex-start;justify-content:space-between;gap:.8rem">'+
-    '<div style="min-width:0"><h3 style="margin:0"><button type="button" class="font-en tap-word" data-act="speak" data-text="'+
-    esc(card.word)+'" aria-label="朗讀單字 '+esc(card.word)+
-    '" style="font-size:1.9rem;font-weight:700;overflow-wrap:anywhere">'+
-    esc(card.word)+"</button></h3>"+
-    ((card.partOfSpeech||card.cefr)?'<p class="small dim" style="margin:.3rem 0 0">'+
-      esc(card.partOfSpeech)+(card.cefr?" · "+esc(card.cefr):"")+"</p>":"")+
-    '</div><button type="button" class="btn" data-act="close-detail">關閉</button></div>'+
-    ""+
-    (card.phonetic?'<p class="phonetic font-en">'+esc(card.phonetic)+"</p>":"")+
+    '<button type="button" class="tap-block" data-act="speak" data-text="'+
+    esc(card.word)+'" aria-label="朗讀單字 '+esc(card.word)+'" style="flex:1;min-width:0">'+
+    '<span class="font-en" style="display:block;font-size:1.9rem;font-weight:700;overflow-wrap:anywhere">'+
+    esc(card.word)+"</span>"+
+    ((card.partOfSpeech||card.cefr)?'<span class="small dim" style="display:block;margin:.3rem 0 0">'+
+      esc(card.partOfSpeech)+(card.cefr?" · "+esc(card.cefr):"")+"</span>":"")+
+    (card.phonetic?'<span class="phonetic font-en">'+esc(card.phonetic)+"</span>":"")+
+    '</button><button type="button" class="btn" data-act="close-detail">關閉</button></div>'+
     entryDetailsHtml(card,true)+saveWordBtnHtml(card)+"</div></div>";
 }
 function renderOverlay(){
@@ -2689,11 +2702,11 @@ function testHtml(){
     html+='<p class="note" role="status">已播放提示聲音，聽音拼字。用了提示不算完全答對，複習間隔會短一點；可以再按一次重聽。</p>';
   }
   if(t.revealed){
-    html+='<div class="note"><p class="small dim" style="margin:0">答案是（照著拼一次送出）：</p>'+
-      '<p class="font-en bold" style="font-size:1.9rem;margin:.2rem 0">'+
-      '<button type="button" class="tap-word font-en bold" data-act="speak" data-text="'+
-      esc(card.word)+'" aria-label="朗讀單字 '+esc(card.word)+
-      '" style="font-size:1.9rem">'+esc(card.word)+"</button></p></div>";
+    html+='<button type="button" class="tap-block note" data-act="speak" data-text="'+
+      esc(card.word)+'" aria-label="朗讀單字 '+esc(card.word)+'">'+
+      '<span class="small dim" style="display:block">答案是（照著拼一次送出）：</span>'+
+      '<span class="font-en bold" style="display:block;font-size:1.9rem;margin:.2rem 0">'+
+      esc(card.word)+"</span></button>";
   }
   html+='<form id="test-form" style="margin-top:1rem">'+
     '<label class="sr-only" for="test-answer">填入英文拼字</label>'+
@@ -2744,19 +2757,19 @@ function feedbackHtml(t){
     html+='<p style="margin:.8rem 0 0">你填的：<span class="font-en bold strike" style="font-size:1.25rem;margin-left:.3rem">'+
       esc(fb.typedAnswer)+"</span></p>";
   }
-  html+='<p class="small bold dim" style="margin:.6rem 0 0">'+
-    (r.correct&&!r.acceptedAlternative?"正確拼字":"這題的答案")+"</p>"+
-    '<h3 style="margin:0"><button type="button" class="answer-big font-en tap-word" data-act="speak" data-text="'+
-    esc(r.word)+'" aria-label="朗讀單字 '+esc(r.word)+'">'+esc(r.word)+"</button></h3>";
+  html+='<button type="button" class="tap-block" data-act="speak" data-text="'+
+    esc(r.word)+'" aria-label="朗讀單字 '+esc(r.word)+'">'+
+    '<span class="small bold dim" style="display:block;margin:.6rem 0 0">'+
+    (r.correct&&!r.acceptedAlternative?"正確拼字":"這題的答案")+"</span>"+
+    '<span class="answer-big font-en" style="display:block">'+esc(r.word)+"</span>"+
+    '<span class="bold" style="display:block;font-size:1.25rem;margin:.4rem 0 0">'+
+    esc(r.meaningZh)+"</span>"+
+    (fb.partOfSpeech?'<span class="small dim" style="display:block;margin:.3rem 0 0">'+
+      esc(fb.partOfSpeech)+"</span>":"")+
+    (r.phonetic?'<span class="phonetic font-en">'+esc(r.phonetic)+"</span>":"")+
+    "</button>";
   if(r.differenceZh)
     html+='<p class="white-note">'+esc(r.differenceZh)+"</p>";
-  html+='<p class="bold" style="font-size:1.25rem;margin:.4rem 0 0">'+
-    esc(r.meaningZh)+"</p>";
-  if(fb.partOfSpeech)
-    html+='<p class="small dim" style="margin:.3rem 0 0">'+
-      esc(fb.partOfSpeech)+"</p>";
-  if(r.phonetic)
-    html+='<p class="phonetic font-en">'+esc(r.phonetic)+"</p>";
   html+='<p class="kbd-hint dim" style="margin:.5rem 0 0">點單字重聽，或按 Alt+R</p>';
   if(r.example) html+=exampleBlock(r.example,r.exampleZh);
   html+='<p class="white-note">'+esc(scheduleNote)+
