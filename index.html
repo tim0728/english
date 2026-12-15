@@ -71,7 +71,7 @@ main{max-width:42rem;margin:0 auto;padding:1rem 1rem 4rem}
 .nav-item .h{display:block;font-size:.875rem;color:var(--dim)}
 .nav-item.cur .h{color:rgba(255,255,255,.8)}
 /* full-page word card */
-.cardmode{position:fixed;inset:0;z-index:45;display:flex;flex-direction:column;background:#fff}
+.cardmode{position:fixed;inset:0;z-index:45;display:flex;flex-direction:column;background:#fff;touch-action:pan-y}
 .cardmode .bar{display:flex;align-items:center;gap:.5rem;padding:.6rem 1rem;max-width:42rem;width:100%;margin:0 auto}
 .cardmode .body{flex:1;min-height:0;display:flex;padding:0 1rem .5rem;max-width:42rem;width:100%;margin:0 auto}
 .cardmode article{flex:1;min-height:0;overflow-y:auto;border:1px solid var(--border);
@@ -2503,6 +2503,14 @@ function openCardView(items,index,kind,statusOf){
   var card=items[index]&&items[index].card;
   if(card) speak(card.word);
 }
+function moveCard(delta){
+  var cv=S.cardView; if(!cv) return false;
+  var next=cv.index+delta;
+  if(next<0||next>=cv.items.length) return false;
+  cv.index=next; cv.tab="examples"; renderOverlay();
+  speak(cv.items[next].card.word);
+  return true;
+}
 function cardViewHtml(){
   var cv=S.cardView; if(!cv) return "";
   var item=cv.items[cv.index]; if(!item) return "";
@@ -3187,11 +3195,7 @@ document.addEventListener("click",function(e){
     S.cardView=null; renderOverlay(); renderMain();
     window.scrollTo(0,S.scrollY); return;}
   if(act==="card-prev"||act==="card-next"){
-    var cv=S.cardView; if(!cv)return;
-    var next=cv.index+(act==="card-next"?1:-1);
-    if(next<0||next>=cv.items.length)return;
-    cv.index=next; cv.tab="examples"; renderOverlay();
-    speak(cv.items[next].card.word); return;}
+    moveCard(act==="card-next"?1:-1); return;}
   if(act==="card-tab"){S.cardView.tab=el.getAttribute("data-tab");
     renderOverlay();return;}
   if(act==="close-detail"){S.detail=null;renderOverlay();return;}
@@ -3285,6 +3289,50 @@ document.addEventListener("click",function(e){
     S.settingsNotice="設定已更新。";
     renderMain(); renderHeader(); return;}
 });
+/* Swipe left/right on the word card: left = next, right = previous.
+   Only a clearly horizontal swipe counts, so vertical scrolling and
+   tapping tabs / tap-to-speak blocks keep working. */
+var cardSwipe=null, suppressCardClickUntil=0;
+document.addEventListener("click",function(e){
+  if(Date.now()<suppressCardClickUntil){
+    suppressCardClickUntil=0;
+    e.preventDefault(); e.stopPropagation();
+  }
+},true);
+document.addEventListener("touchstart",function(e){
+  cardSwipe=null;
+  if(!S.cardView||S.detail||e.touches.length!==1) return;
+  if(!e.target.closest||!e.target.closest(".cardmode")) return;
+  if(e.target.closest("input,textarea,select")) return;
+  var t=e.touches[0];
+  cardSwipe={id:t.identifier,x:t.clientX,y:t.clientY,
+    time:Date.now(),horizontal:false};
+},{passive:true});
+document.addEventListener("touchmove",function(e){
+  if(!cardSwipe||e.touches.length!==1) return;
+  var t=e.touches[0];
+  if(t.identifier!==cardSwipe.id) return;
+  var dx=t.clientX-cardSwipe.x, dy=t.clientY-cardSwipe.y;
+  if(Math.abs(dx)>12&&Math.abs(dx)>1.8*Math.abs(dy))
+    cardSwipe.horizontal=true;
+  if(cardSwipe.horizontal) e.preventDefault();
+},{passive:false});
+document.addEventListener("touchend",function(e){
+  if(!cardSwipe) return;
+  var sw=cardSwipe; cardSwipe=null;
+  var t=null;
+  for(var i=0;i<e.changedTouches.length;i++)
+    if(e.changedTouches[i].identifier===sw.id) t=e.changedTouches[i];
+  if(!t||!S.cardView||S.detail) return;
+  var dx=t.clientX-sw.x, dy=t.clientY-sw.y;
+  if(sw.horizontal&&Math.abs(dx)>=56&&
+     Math.abs(dx)>1.8*Math.abs(dy)&&Date.now()-sw.time<=1000){
+    suppressCardClickUntil=Date.now()+500;
+    e.preventDefault();
+    moveCard(dx<0?1:-1);
+  }
+},{passive:false});
+document.addEventListener("touchcancel",function(){cardSwipe=null;});
 document.addEventListener("keydown",function(e){
   if(S.detail&&e.key==="Escape"){S.detail=null;renderOverlay();return;}
   if(S.cardView){
@@ -3292,12 +3340,7 @@ document.addEventListener("keydown",function(e){
       S.cardView=null;renderOverlay();renderMain();
       window.scrollTo(0,S.scrollY);
     }else if(e.key==="ArrowRight"||e.key==="ArrowLeft"){
-      var cv=S.cardView;
-      var next=cv.index+(e.key==="ArrowRight"?1:-1);
-      if(next>=0&&next<cv.items.length){
-        cv.index=next;cv.tab="examples";renderOverlay();
-        speak(cv.items[next].card.word);
-      }
+      moveCard(e.key==="ArrowRight"?1:-1);
     }
     return;
   }
