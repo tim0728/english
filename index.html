@@ -95,6 +95,8 @@ main{max-width:42rem;margin:0 auto;padding:1rem 1rem 4rem}
 .clickword{display:inline;min-height:0;padding:0 .1rem;text-align:left;border-radius:.25rem;
   text-decoration:underline dotted var(--dim);text-underline-offset:4px;font:inherit}
 .clickword:active{background:var(--surface-alt)}
+.ex>button.ex-zh{display:block;width:100%;text-align:left;background:none;border:0;
+  padding:0;cursor:pointer;color:var(--dim);font-size:.9rem;line-height:inherit}
 .tap-word{background:none;border:0;padding:0;text-align:left;color:inherit;cursor:pointer;font-family:inherit}
 .tap-word:active,.tap-sentence:active,.tap-inline:active{background:var(--surface-alt);border-radius:.35rem}
 .tap-sentence{display:block;width:100%;text-align:left;background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;line-height:inherit}
@@ -1353,11 +1355,52 @@ function speakerBtn(text,label,light){
     '<path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/>'+
     '<path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>朗讀</button>';
 }
+function exampleWordKey(w){
+  var key=String(w).toLowerCase();
+  var contractions={"can't":"can","won't":"will","don't":"do",
+    "doesn't":"do","didn't":"do","isn't":"is","aren't":"are",
+    "wasn't":"was","weren't":"were","haven't":"have","hasn't":"have",
+    "i'm":"i","you're":"you","we're":"we","they're":"they",
+    "it's":"it","that's":"that","what's":"what","let's":"let",
+    "i've":"i","we've":"we","i'll":"i","you'll":"you"};
+  if(contractions[key]) return contractions[key];
+  key=key.replace(/'s$/,"").replace(/'$/,"");
+  if(VOCAB_BY_KEY.has(key)||glossOf(key)) return key;
+  var candidates=[];
+  function add(c){if(c&&candidates.indexOf(c)<0)candidates.push(c);}
+  if(/ies$/.test(key)) add(key.slice(0,-3)+"y");
+  if(/ied$/.test(key)) add(key.slice(0,-3)+"y");
+  if(/ing$/.test(key)){
+    var stem=key.slice(0,-3);
+    add(stem); add(stem+"e");
+    if(/(.)\1$/.test(stem)) add(stem.slice(0,-1));
+  }
+  if(/ed$/.test(key)){
+    var stem2=key.slice(0,-2);
+    add(stem2); add(stem2+"e"); add(key.slice(0,-1));
+    if(/(.)\1$/.test(stem2)) add(stem2.slice(0,-1));
+  }
+  if(/est$/.test(key)){add(key.slice(0,-3));add(key.slice(0,-3)+"e");}
+  if(/er$/.test(key)){add(key.slice(0,-2));add(key.slice(0,-2)+"e");}
+  if(/ly$/.test(key)) add(key.slice(0,-2));
+  if(/es$/.test(key)) add(key.slice(0,-2));
+  if(/s$/.test(key)) add(key.slice(0,-1));
+  for(var i=0;i<candidates.length;i++)
+    if(VOCAB_BY_KEY.has(candidates[i])||glossOf(candidates[i]))
+      return candidates[i];
+  return key;
+}
 function clickableSentence(text){
-  return esc(text).replace(/([A-Za-z][A-Za-z'-]*)/g,function(w){
-    return '<button type="button" class="clickword font-en" data-act="word" data-word="'+
-      esc(w.replace(/'s$/i,""))+'" aria-label="查看單字 '+esc(w)+' 的翻譯與唸法">'+w+"</button>";
-  });
+  /* Tokenize the raw text first: escaping first would turn apostrophes
+     into &#39; and split contractions like don't into fragments. */
+  return String(text==null?"":text)
+    .split(/([A-Za-z]+(?:'[A-Za-z]+)?)/g)
+    .map(function(part){
+      if(!/^[A-Za-z]+(?:'[A-Za-z]+)?$/.test(part)) return esc(part);
+      return '<button type="button" class="clickword font-en" data-act="word" data-word="'+
+        esc(exampleWordKey(part))+'" aria-label="查看單字 '+esc(part)+
+        ' 的翻譯與唸法">'+esc(part)+"</button>";
+    }).join("");
 }
 
 /* ---------------- derived card content ---------------- */
@@ -2365,10 +2408,15 @@ function breakdownHtml(card){
 }
 function exampleBlock(en,zh){
   if(!en) return "";
-  return '<button type="button" class="tap-block ex" data-act="speak" data-text="'+
-    esc(en)+'" aria-label="朗讀例句 '+esc(en)+'"><span class="tag">例句</span>'+
-    '<span class="font-en">'+esc(en)+"</span>"+
-    '<span class="ex-zh" style="display:block">'+esc(zh)+"</span></button>";
+  /* Each English word opens its detail; tapping anywhere else in the
+     block (tag, punctuation, spaces, Chinese) speaks the whole sentence.
+     The container is a div so the word buttons are not nested in a button;
+     the Chinese line is its own button for keyboard access. */
+  return '<div class="tap-block ex" data-act="speak" data-text="'+
+    esc(en)+'"><span class="tag">例句</span>'+
+    '<span class="font-en">'+clickableSentence(en)+"</span>"+
+    '<button type="button" class="ex-zh" data-act="speak" data-text="'+
+    esc(en)+'" aria-label="朗讀例句 '+esc(en)+'">'+esc(zh)+"</button></div>";
 }
 function entryDetailsHtml(card,showMeaning){
   var html="";
